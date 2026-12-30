@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
+<title>Hemocortex</title>
+<g class="drop">
+  <path fill="#FF79C6" d="M64 2C53 23 13 52 13 78a51 49 0 0 0 102 0C115 52 75 23 64 2Z"/>
+  <path fill="#282A36" d="M30 59C30 39 98 39 98 59V98C98 120 30 120 30 98Z"/>
+  <g fill="#BD93F9">
+    <ellipse class="top" cx="64" cy="59" rx="27" ry="8"/>
+    <path class="middle" d="M37 70Q64 81 91 70V79C91 91 37 91 37 79Z"/>
+    <path class="base" d="M37 89Q64 100 91 89V97C91 109 37 109 37 97Z"/>
+  </g>
+</g>
+</svg>

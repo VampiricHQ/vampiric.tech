@@ -1,7 +1,17 @@
-# Vampiric
+# Vampiric Tech
 
-Vampiric is a division of Voxel North Technologies Inc. We build tools that help developers adopt Blood.
+Vampiric is a division of Voxel North Technologies Inc. We build [Vampiric Web](https://vampiric.dev/), [Vampiric Cloud](https://vampiric.cloud/) and [Hemocortex](https://hemocortex.com/) to help developers adopt Blood.
 
-This repository contains the public site for [vampiric.tech](https://vampiric.tech/). Open `public/index.html` locally or serve the `public/` directory with any static host. No build or dependencies are required.
+Open [the homepage](public/index.html) locally or serve the `public/` directory with any static host. No build or dependencies are required.
 
-The Vampiric wordmark and winged V come from [Vampiric Web](https://github.com/maplepreneur/vampiric.dev/tree/main/brand). See [the accompanying license](LICENSE-vampiric.txt). The Hemocortex and Vampiric Cloud marks identify their respective products.
+## Brand kit
+
+The [download page](public/brand/index.html) includes still and animated SVGs, PNGs and two sizes of **The Observatory**. The cyan North Star and faceted wings distinguish the division from the Web framework. The wordmark uses outlined Dank Mono Bold for dark surfaces. No font files are distributed.
+
+The [Vampiric Icons library](https://vampiric.dev/icons/?icon=vampiric-tech) includes the transparent `vampiric-tech` mark and the `vampiric-tech-icon` tile. Use the separate Web, Cloud and Hemocortex marks for their respective products. Keep the [Vampiric Web license](LICENSE-vampiric.txt) with the original [framework artwork](https://github.com/maplepreneur/vampiric.dev/tree/main/brand).
+
+## Wallpaper
+
+Run `node tools/observatory.mjs` from the repository root with Node and FFmpeg (libx264 and WebP) to rebuild the silent 12-second loops and stills. The renderer layers a flock of bats, starlight, a meteor and lake reflections over the [original generated illustration](artwork/observatory.png). It exports a 3840 × 2160 desktop version, a 2160 × 3840 phone crop centred on the telescope and a smaller web preview. Only the preview loads on the site.
+
+Both pages start with stills. The motion button controls the wallpaper and all animated logos. Automatic playback respects reduced motion and data saving. The animated SVGs also respect reduced motion when used independently.

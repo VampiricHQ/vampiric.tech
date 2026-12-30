@@ -3,48 +3,55 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vampiric — Developer tools for Blood</title>
-  <meta name="description" content="Vampiric builds Vampiric Web, Hemocortex and Vampiric Cloud to help developers build and run apps in Blood. A division of Voxel North Technologies Inc.">
-  <link rel="icon" href="web.svg">
+  <meta name="theme-color" content="#141221">
+  <title>Vampiric Tech — Developer tools for Blood</title>
+  <meta name="description" content="Vampiric is a division of Voxel North Technologies Inc. Our team builds Vampiric Web, Vampiric Cloud and Hemocortex to help developers adopt Blood.">
+  <link rel="icon" href="brand/icon.svg">
   <link rel="stylesheet" href="site.css">
+  <script defer src="motion.js"></script>
 </head>
 <body>
   <header>
-    <img src="vampiric.svg" width="172" alt="Vampiric">
-    <a href="https://blood-lang.org/">Explore Blood <span aria-hidden="true">↗</span></a>
+    <img class="logo" src="brand/wordmark.svg" data-motion="brand/wordmark-animated.svg" width="632" height="128" alt="Vampiric Tech">
+    <nav aria-label="Resources">
+      <a href="brand/index.html">Brand kit</a>
+      <a href="https://blood-lang.org/"><span class="extra">Explore </span>Blood <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
   <main>
     <section class="intro" aria-labelledby="mission">
-      <div>
-        <h1 id="mission">Build with <em>Blood.</em></h1>
-        <p>We’re Vampiric, a division of Voxel North Technologies Inc. We build tools that make it easier to adopt Blood, from your first web app to the database and hosting behind it.</p>
+      <video poster="brand/wallpaper/scene.webp" data-src="brand/wallpaper/scene.mp4"
+             width="1672" height="940" muted playsinline loop preload="none" aria-hidden="true"></video>
+      <div class="copy">
+        <h1 id="mission">Build with <br><em>Blood.</em></h1>
+        <p>Our team at Vampiric builds open-source tools and cloud services to help developers write and run web apps in Blood.</p>
       </div>
-      <div class="orbit" aria-hidden="true"><img src="web.svg" alt=""></div>
+      <button class="motion" type="button" hidden>Play animation</button>
     </section>
-    <section aria-labelledby="projects">
-      <h2 id="projects">Our projects</h2>
+    <section class="family" aria-labelledby="projects">
+      <h2 id="projects">Vampiric projects</h2>
       <div class="projects">
         <a href="https://vampiric.dev/">
-          <img src="web.svg" alt="">
+          <img src="web.svg" width="52" height="52" alt="">
           <h3>Vampiric Web</h3>
-          <p>Build a full-stack web app in Blood with an open-source framework and the <code>vamp</code> CLI.</p>
+          <p>Build a full-stack app in Blood with our open-source web framework and the <code>vamp</code> CLI.</p>
           <span>vampiric.dev ↗</span>
         </a>
-        <a href="https://hemocortex.com/">
-          <img src="database.svg" alt="">
-          <h3>Hemocortex</h3>
-          <p>Embed an open-source relational database written in Blood or run it as a standalone server.</p>
-          <span>hemocortex.com ↗</span>
-        </a>
         <a href="https://vampiric.cloud/">
-          <img src="cloud.svg" alt="">
+          <img src="cloud.svg" width="52" height="52" alt="">
           <h3>Vampiric Cloud</h3>
           <p>Preview managed hosting for Blood apps and a backend powered by Hemocortex. Coming soon.</p>
           <span>vampiric.cloud ↗</span>
         </a>
+        <a href="https://hemocortex.com/">
+          <img src="database.svg" width="52" height="52" alt="">
+          <h3>Hemocortex</h3>
+          <p>Embed our open-source relational database in your app or run it as a standalone server.</p>
+          <span>hemocortex.com ↗</span>
+        </a>
       </div>
     </section>
   </main>
-  <footer>Built by Vampiric, a division of Voxel North Technologies Inc.</footer>
+  <footer>Built by the Vampiric team. Vampiric is a division of Voxel North Technologies Inc.</footer>
 </body>
 </html>

@@ -1,0 +1,10 @@
+Package {
+    name: "vamptech"
+    version: "0.0.1"
+    entry: "vamptech.main"
+    caps: [.Env, .Fs, .Stdio]
+    deps: [
+        Dep { name: "vamp_web", caps: [] }
+        Dep { name: "html", source: .Blood }
+    ]
+}

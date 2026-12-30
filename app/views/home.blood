@@ -1,0 +1,57 @@
+namespace vamptech
+
+priv fn home() -> html.Html fails { html.Error } {
+    let body = html.strict"""
+        <header>
+            <img class="logo" src="brand/wordmark.svg" data-motion="brand/wordmark-animated.svg" width="632" height="128" alt="Vampiric Tech">
+            <nav aria-label="Resources">
+              <a href="brand/index.html">Brand kit</a>
+              <a href="https://blood-lang.org/"><span class="extra">Explore </span>Blood <span aria-hidden="true">↗</span></a>
+            </nav>
+          </header>
+          <main>
+            <section class="intro" aria-labelledby="mission">
+              <video poster="brand/wallpaper/scene.webp" data-src="brand/wallpaper/scene.mp4"
+                     width="1672" height="940" muted playsinline loop preload="none" aria-hidden="true"></video>
+              <div class="copy">
+                <h1 id="mission">Build with <br><em>Blood.</em></h1>
+                <p>Our team at Vampiric builds open-source tools and cloud services to help developers write and run web apps in Blood.</p>
+              </div>
+              <button class="motion" type="button" hidden>Play animation</button>
+            </section>
+            <section class="family" aria-labelledby="projects">
+              <h2 id="projects">Vampiric projects</h2>
+              <div class="projects">
+                <a href="https://vampiric.dev/">
+                  <img src="web.svg" width="52" height="52" alt="">
+                  <h3>Vampiric Web</h3>
+                  <p>Build a full-stack app in Blood with our open-source framework for routes, models, views and tests.</p>
+                  <span>vampiric.dev ↗</span>
+                </a>
+                <a href="https://github.com/VampiricHQ/cli/releases/latest">
+                  <img src="cli.svg" width="52" height="52" alt="">
+                  <h3>Vamp CLI</h3>
+                  <p>Our standalone toolkit for Blood and Vampiric. Build and test Web apps today. Blood version management and Cloud deployments are planned.</p>
+                  <span>Get the CLI ↗</span>
+                </a>
+                <a href="https://vampiric.cloud/">
+                  <img src="cloud.svg" width="52" height="52" alt="">
+                  <h3>Vampiric Cloud</h3>
+                  <p>Preview managed hosting for Blood apps and a backend powered by Hemocortex. Coming soon.</p>
+                  <span>vampiric.cloud ↗</span>
+                </a>
+                <a href="https://hemocortex.com/">
+                  <img src="database.svg" width="52" height="52" alt="">
+                  <h3>Hemocortex</h3>
+                  <p>Embed our open-source relational database in your app or run it as a standalone server.</p>
+                  <span>hemocortex.com ↗</span>
+                </a>
+              </div>
+            </section>
+          </main>
+          <footer>Built by the Vampiric team. Vampiric is a division of Voxel North Technologies Inc.</footer>
+        """?
+    layout(.{ title: "Developer tools for Blood",
+        description: "Vampiric is a division of Voxel North Technologies Inc. Our team builds Vampiric Web, Vamp CLI, Vampiric Cloud and Hemocortex to help developers adopt Blood.",
+        icon: "brand/icon.svg", root: "" }, body)?
+}

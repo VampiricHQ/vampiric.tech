@@ -1,0 +1,5 @@
+Package {
+    name: "vamp_web"
+    version: "0.0.3"
+    caps: []
+}

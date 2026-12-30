@@ -1,0 +1,93 @@
+namespace vamp_web
+
+/// A public link and its output path relative to the export directory.
+@derive(Eq)
+pub struct StaticPage { pub id: u32, pub url: str, pub file: str }
+
+priv fn static_issue(route: NamedRoute, index: u64, reason: str) -> RouteIssue {
+    let source = route.info.origin
+    RouteIssue { first: source.clone(), second: source.clone(), reason: reason.clone(), index }
+}
+
+priv fn static_slug(part: str) -> bool {
+    if part.is_empty() || part.len() > 255 { return false }
+    for i in 0..part.len() {
+        let c = part.byte(i)
+        if (c >= 'a' && c <= 'z') || std.text.is_ascii_digit(c) { continue }
+        if i == 0 || (c != '-' && c != '_') { return false }
+    }
+    true
+}
+
+priv fn static_page(route: NamedRoute, index: u64) -> StaticPage fails { RouteIssue } {
+    let id = route.id
+    if id == 0 || route.info.name.trim().is_empty() {
+        fail static_issue(route, index, "static pages need a name and a positive route ID")
+    }
+    if route.info.method != "GET" || route.info.editor {
+        fail static_issue(route, index, "static pages require public GET routes")
+    }
+    let path = route.path([]) ?? fail static_issue(route, index, "expected a fixed absolute route without parameters")
+    if path == "/" { return StaticPage { id, url: "/", file: "index.html" } }
+    let invalid = static_issue(route, index, "expected lowercase slugs or an explicit .html document")
+    let relative = path.strip_prefix("/") ?? fail invalid
+    let slug = relative.strip_suffix("/") ?? relative
+    if slug.len() > 512 || slug == "assets" || slug.starts_with("assets/") || slug == "up" || slug == "ready" {
+        fail static_issue(route, index, "static path is too long or reserved by the framework")
+    }
+    let document = path.ends_with(".html")
+    let parts = slug.split("/")
+    for i in 0..parts.len() {
+        let part = parts[i]
+        if document && i + 1 == parts.len() {
+            if part.len() > 255 || !static_slug(part.strip_suffix(".html") ?? fail invalid) { fail invalid }
+        } else if !static_slug(part) { fail invalid }
+    }
+    if document { return StaticPage { id, url: path, file: slug } }
+    StaticPage { id, url: "/$slug/", file: "$slug/index.html" }
+}
+
+// For fixed GETs, overlap is exact pattern equality. Map.put returns the
+// insertion index, which is the original route index until the first conflict.
+// Preserve validate_routes' order: earliest prior declaration, then ID, name,
+// pattern. Validate the entire route list before checking static output paths.
+priv fn validate_static_routes(routes: [NamedRoute]) fails { RouteIssue } {
+    let ids = Map.with_capacity<u32, u8>(routes.len())
+    let names = Map.with_capacity<str, u8>(routes.len())
+    let patterns = Map.with_capacity<str, u8>(routes.len())
+    for i in 0..routes.len() {
+        let route = routes[i]
+        if route.info.method != "GET" || !route.kinds.is_empty() || route.info.pattern.contains("{") {
+            // Let the general validator diagnose mixed methods, parameter
+            // metadata and precedence before static_page rejects dynamic URLs.
+            return validate_routes(routes)?
+        }
+        if route.info.handler.trim().is_empty() { fail static_issue(route, i, "missing handler") }
+        let id = ids.put(route.id, 0)
+        let name = names.put(route.info.name.clone(), 0)
+        let pattern = patterns.put(route.info.pattern.clone(), 0)
+        if id == i && name == i && pattern == i { continue }
+        let (j, reason) = if id <= name && id <= pattern { (id, "duplicate route ID") }
+            else if name <= pattern { (name, "duplicate route name") }
+            else { (pattern, "overlapping routes") }
+        fail RouteIssue { first: routes[j].info.origin.clone(), second: route.info.origin.clone(), reason, index: i }
+    }
+}
+
+/// Validate the whole plan before rendering. Directory aliases and explicit
+/// index documents can otherwise silently replace one another during export.
+pub fn static_pages(routes: [NamedRoute]) -> Vec<StaticPage> fails { RouteIssue } {
+    validate_static_routes(routes)?
+    let pages = Vec.with_capacity<StaticPage>(routes.len())
+    let files = Map.with_capacity<str, u8>(routes.len())
+    for i in 0..routes.len() {
+        let page = static_page(routes[i], i)?
+        let j = files.put(page.file.clone(), 0)
+        if j != i {
+            fail RouteIssue { first: routes[j].info.origin.clone(), second: routes[i].info.origin.clone(),
+                              reason: "duplicate static output ${page.file}", index: i }
+        }
+        pages.push(move page)
+    }
+    pages
+}

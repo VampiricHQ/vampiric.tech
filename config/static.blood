@@ -1,0 +1,9 @@
+namespace vamptech.site
+
+// vamp:static directory
+pub fn main() -> u8 needs { std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    if args.len() != 1 { return 2 }
+    provide { std.sys.SystemFs } { vamptech.export_site(args[0])? }
+    0
+}

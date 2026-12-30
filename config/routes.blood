@@ -1,0 +1,16 @@
+namespace vamptech
+
+priv const HOME: u32 = 1
+priv const BRAND: u32 = 2
+
+pub fn site_pages() -> Vec<vamp_web.StaticPage> fails { vamp_web.RouteIssue } {
+    let pages = [
+        vamp_web.named_route(HOME, .{
+            method: "GET", pattern: "/", name: "home", handler: "home", origin: "config/routes.blood"
+        }),
+        vamp_web.named_route(BRAND, .{
+            method: "GET", pattern: "/brand", name: "brand", handler: "brand", origin: "config/routes.blood"
+        }),
+    ]
+    vamp_web.static_pages(pages)?
+}

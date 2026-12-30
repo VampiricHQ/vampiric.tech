@@ -1,0 +1,165 @@
+namespace vamp_web
+
+@derive(Eq, Copy)
+pub enum Locale { En, Fr }
+
+pub fn Locale.tag(locale: Locale) -> str { match locale { .En => "en", .Fr => "fr" } }
+
+pub fn Locale.cache_key(locale: Locale, key: str) -> str { "${locale.tag()}:$key" }
+
+pub service CurrentLocale {
+    fn active() -> Locale
+}
+
+pub layer CurrentLocale.From(selected: Locale): CurrentLocale {
+    fn active() -> Locale { selected }
+}
+
+@derive(Eq, Copy)
+pub enum LocaleError { Unsupported, Missing, Duplicate, Placeholder }
+
+priv fn language(tag: str) -> Option<Locale> {
+    if tag.eq_ignore_ascii_case("en") { .Some(.En) }
+    else if tag.eq_ignore_ascii_case("fr") { .Some(.Fr) }
+    else { .None }
+}
+
+/// Parse a q-value in thousandths. Malformed weights grant no preference.
+priv fn quality(text: str) -> u64 {
+    if text == "1" { return 1000 }
+    let pair = text.split_once(".") ?? return 0
+    if pair.after.len() > 3 { return 0 }
+    let value = 0u64
+    let scale = 100u64
+    for i in 0..pair.after.len() {
+        let byte = pair.after.byte(i)
+        if !std.text.is_ascii_digit(byte) { return 0 }
+        value += (byte - '0').to_u64() * scale
+        scale /= 10
+    }
+    if pair.before == "0" { value } else if pair.before == "1" && value == 0 { 1000 } else { 0 }
+}
+
+pub fn request_locale(explicit: Option<str>, accepted: Option<str>, fallback: Locale = .En)
+    -> Locale fails { LocaleError } {
+    if explicit is .Some(tag) { return language(tag.trim()) ?? fail LocaleError.Unsupported }
+    let header = accepted ?? return fallback
+    if header.len() > 1024 { return fallback }
+    let best = fallback
+    let preference = 0u64
+    for item in header.split(",") {
+        let parts = item.split(";")
+        if parts.is_empty() { continue }
+        if parts.len() > 2 { continue }
+        let ranges = parts[0].trim().split("-")
+        if ranges.is_empty() { continue }
+        let locale = language(ranges[0]) ?? continue
+        let malformed = false
+        for segment in ranges {
+            if segment.is_empty() || segment.len() > 8 { malformed = true; break }
+            for i in 0..segment.len() {
+                if !std.text.is_ascii_alnum(segment.byte(i)) { malformed = true; break }
+            }
+        }
+        if malformed { continue }
+        let rank = if parts.len() == 1 { 1000u64 } else {
+            let parameter = parts[1].trim().lower()
+            quality(parameter.strip_prefix("q=") ?? continue)
+        }
+        if rank > preference { best = locale; preference = rank }
+    }
+    best
+}
+
+pub struct LocaleUse { pub key: str, pub view: str, pub tokens: Vec<str> = [] }
+pub struct Translation { pub key: str, pub text: str }
+pub struct LocaleCatalog { pub locale: Locale, pub rows: Vec<Translation> }
+
+@derive(std.Json, Eq)
+pub struct LocaleIssue { pub locale: str, pub key: str, pub view: str, pub issue: str }
+
+@derive(std.Json, Eq)
+pub struct LocaleReview {
+    pub locales: Vec<str> = []
+    pub keys: u64
+    pub issues: Vec<LocaleIssue> = []
+}
+
+pub enum Substitution { None, Count(u64), Name(str), Date(std.time.DateTime) }
+
+/// Validate tokens before substitution. Literal text and user values are never reparsed as markup.
+priv fn matches_tokens(text: str, tokens: [str]) -> bool {
+    if text.trim().is_empty() { return false }
+    let parts = text.split("{")
+    if parts[0].contains("}") || parts.len() != tokens.len() + 1 { return false }
+    let seen: Vec<str> = []
+    for i in 1..parts.len() {
+        let pair = parts[i].split_once("}") ?? return false
+        if pair.after.contains("}") || !tokens.any({ key => key == pair.before }) || seen.contains(pair.before) { return false }
+        seen.push(pair.before.clone())
+    }
+    true
+}
+
+priv fn translation(catalog: LocaleCatalog, key: str) -> str fails { LocaleError } {
+    let result: Option<str> = .None
+    for row in catalog.rows {
+        if row.key != key { continue }
+        if result is .Some { fail .Duplicate }
+        result = .Some(row.text.clone())
+    }
+    result ?? fail LocaleError.Missing
+}
+
+pub fn LocaleCatalog.translate(catalog: LocaleCatalog, key: str, args: Substitution = .None)
+    -> str fails { LocaleError } {
+    let pattern = translation(catalog, key)?
+    let tokens: Vec<str> = match args {
+        .None => [], .Name(_) => ["name"], .Count(_) => ["count"], .Date(_) => ["year", "month", "day"],
+    }
+    if !matches_tokens(pattern, tokens) { fail .Placeholder }
+    match args {
+        .None => pattern,
+        .Name(name) => pattern.replace("{name}", name),
+        .Count(n) => pattern.replace("{count}", "$n"),
+        .Date(day) => pattern.replace("{year}", std.time.format_civil(day, "%Y"))
+            .replace("{month}", std.time.format_civil(day, "%m"))
+            .replace("{day}", std.time.format_civil(day, "%d")),
+    }
+}
+
+pub fn LocaleCatalog.plural(catalog: LocaleCatalog, key: str, n: u64) -> str fails { LocaleError } {
+    let form = if n == 1 || (n == 0 && catalog.locale == .Fr) { "one" } else { "other" }
+    catalog.translate("$key.$form", .Count(n))?
+}
+
+pub fn check_locales(keys: [LocaleUse], catalogs: [LocaleCatalog]) -> LocaleReview {
+    let result = LocaleReview { keys: keys.len() }
+    for catalog in catalogs {
+        let tag = catalog.locale.tag()
+        if result.locales.contains(tag) {
+            result.issues.push(.{ locale: tag, key: "", view: "config/locales", issue: "duplicate locale" })
+            continue
+        }
+        result.locales.push(tag)
+        for use_key in keys {
+            let issue = match (try translation(catalog, use_key.key)) {
+                .Ok(text) => if matches_tokens(text, use_key.tokens) { continue } else { "placeholder" },
+                .Err(.Duplicate) => "duplicate",
+                .Err(_) => "missing",
+            }
+            result.issues.push(.{ locale: catalog.locale.tag(), key: use_key.key.clone(), view: use_key.view.clone(), issue })
+        }
+        for row in catalog.rows {
+            if !keys.any({ expected => expected.key == row.key }) {
+                result.issues.push(.{ locale: catalog.locale.tag(), key: row.key.clone(), view: "config/locales", issue: "unknown" })
+            }
+        }
+    }
+    for locale in [Locale.En, Locale.Fr] {
+        if !result.locales.contains(locale.tag()) {
+            result.issues.push(.{ locale: locale.tag(), key: "", view: "config/locales", issue: "missing locale" })
+        }
+    }
+    result
+}

@@ -1,0 +1,13 @@
+namespace vamp_web
+
+pub const HTML_CONTENT_TYPE: str = "text/html; charset=utf-8"
+
+pub fn positive_id(segment: str) -> Option<i64> {
+    if segment.starts_with("+") { return .None }
+    let id = std.text.parse_i64(segment) ?? return .None
+    if id > 0 { .Some(id) } else { .None }
+}
+
+pub fn error_title(status: u16) -> str {
+    if status == 404 { "Page not found" } else { "Something went wrong" }
+}

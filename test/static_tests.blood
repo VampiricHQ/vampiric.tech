@@ -1,0 +1,36 @@
+namespace vamptech
+
+test "Vampiric Web maps the two public routes to portable directory indexes" {
+    let pages = site_pages()?
+    assert pages == [
+        vamp_web.StaticPage { id: HOME, url: "/", file: "index.html" },
+        vamp_web.StaticPage { id: BRAND, url: "/brand/", file: "brand/index.html" },
+    ]
+    let home = render_site_page(pages[0])?
+    let brand = render_site_page(pages[1])?
+    assert home.as_str().contains(r#"href="brand/index.html""#)
+    assert home.as_str().contains(r#"src="motion.js""#)
+    assert brand.as_str().contains(r#"href="../index.html""#)
+    assert brand.as_str().contains(r#"src="../motion.js""#)
+    assert brand.as_str().contains(r#"href="wallpaper/observatory-portrait.mp4" download"#)
+}
+
+test "static export writes the views, preserves relative links and copies every asset byte" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs } {
+        let dir = std.r#test.TempDir.new()?
+        defer dir.close_quiet()
+        export_site(dir.path())?
+        for page in site_pages()? {
+            let generated = std.sys.Fs.read_text(dir.join(page.file)?)?
+            let rendered = render_site_page(page)?
+            assert generated == "${rendered.as_str()}\n"
+            assert generated.contains(r#"class="motion" type="button" hidden"#)
+            assert generated.contains(r#"muted playsinline loop preload="none""#)
+        }
+        for asset in assets() {
+            let source = std.sys.Fs.read("public/$asset")?
+            let output = std.sys.Fs.read(dir.join(asset)?)?
+            assert !source.is_empty() && source == output
+        }
+    }
+}

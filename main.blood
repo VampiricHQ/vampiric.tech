@@ -1,0 +1,37 @@
+namespace vamptech
+
+// Keep large wallpaper downloads at their existing URLs. Only these assets
+// enter the output, even when a developer has local files in public/.
+priv fn assets() -> Vec<str> {
+    let paths: Vec<str> = ["site.css", "motion.js", "cli.svg", "cloud.svg", "database.svg", "web.svg"]
+    for logo in ["icon", "mark", "wordmark"] {
+        for suffix in [".svg", "-animated.svg", ".png"] { paths.push("brand/$logo$suffix") }
+    }
+    for file in ["scene.mp4", "scene.webp", "observatory.mp4", "observatory.png",
+                 "observatory-portrait.mp4", "observatory-portrait.png"] {
+        paths.push("brand/wallpaper/$file")
+    }
+    paths
+}
+
+pub fn export_site(root: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let pages = site_pages() ?? fail std.sys.io(.Invalid, "config/routes.blood")
+    for page in pages {
+        let document = render_site_page(page)?
+        let file = "$root/${page.file}"
+        std.sys.Fs.make_dir_all(std.path.parent(file) ?? fail std.sys.io(.Invalid, file))?
+        std.sys.write_text(file, "${document.as_str()}\n")?
+    }
+    std.sys.Fs.make_dir_all("$root/brand/wallpaper")?
+    for path in assets() {
+        let _ = std.sys.Fs.copy_file("public/$path", "$root/$path")?
+    }
+}
+
+// Print the generated home page without touching the deployment directory.
+pub fn main() -> u8 needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let pages = site_pages() ?? fail std.sys.io(.Invalid, "config/routes.blood")
+    let document = render_site_page(pages[0])?
+    std.sys.Stdio.write_out_no_sigpipe("${document.as_str()}\n")?
+    0
+}

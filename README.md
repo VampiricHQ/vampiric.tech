@@ -1,6 +1,10 @@
 # Vampiric Tech
 
-Vampiric is a division of Voxel North Technologies Inc. We build [Vampiric Web](https://vampiric.dev/), [Vampiric Cloud](https://vampiric.cloud/) and [Hemocortex](https://hemocortex.com/) to help developers adopt Blood.
+Vampiric is a division of Voxel North Technologies Inc. We build [Vamp CLI](https://github.com/VampiricHQ/cli), [Vampiric Web](https://vampiric.dev/), [Vampiric Cloud](https://vampiric.cloud/) and [Hemocortex](https://hemocortex.com/) to help developers adopt Blood.
+
+<img src="public/cli.svg" width="56" alt="Vamp CLI">
+
+[Download Vamp CLI](https://github.com/VampiricHQ/cli/releases/latest) for Linux x64.
 
 Open [the homepage](public/index.html) locally or serve the `public/` directory with any static host. No build or dependencies are required.
 

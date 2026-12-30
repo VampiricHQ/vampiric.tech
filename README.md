@@ -8,7 +8,7 @@ Open [the homepage](public/index.html) locally or serve the `public/` directory 
 
 The [download page](public/brand/index.html) includes still and animated SVGs, PNGs and two sizes of **The Observatory**. The cyan North Star and faceted wings distinguish the division from the Web framework. The wordmark uses outlined Dank Mono Bold for dark surfaces. No font files are distributed.
 
-The [Vampiric Icons library](https://vampiric.dev/icons/?icon=vampiric-tech) includes the transparent `vampiric-tech` mark and the `vampiric-tech-icon` tile. Use the separate Web, Cloud and Hemocortex marks for their respective products. Keep the [Vampiric Web license](LICENSE-vampiric.txt) with the original [framework artwork](https://github.com/maplepreneur/vampiric.dev/tree/main/brand).
+The [Vampiric Icons library](https://vampiric.dev/icons/?icon=vampiric-tech) includes the transparent `vampiric-tech` mark and the `vampiric-tech-icon` tile. Use the separate Web, Cloud and Hemocortex marks for their respective products. Keep the [Vampiric Web license](LICENSE-vampiric.txt) with the original [framework artwork](https://github.com/VampiricHQ/vampiric.dev/tree/main/brand).
 
 ## Wallpaper
 

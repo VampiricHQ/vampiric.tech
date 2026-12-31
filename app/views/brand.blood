@@ -3,14 +3,14 @@ namespace vamptech
 priv fn brand() -> html.Html fails { html.Error } {
     let body = html.strict"""
         <header>
-            <a href="../index.html"><img class="logo" src="wordmark.svg" width="632" height="128" alt="Vampiric Tech home"></a>
+            <a href="../index.html"><img class="logo" src="wordmark.svg" data-motion="wordmark-animated.svg" width="632" height="128" alt="Vampiric Tech home"></a>
             <nav aria-label="Resources">
               <a href="https://vampiric.dev/icons/?icon=vampiric-tech">Vampiric Icons <span aria-hidden="true">↗</span></a>
             </nav>
           </header>
           <main class="kit">
             <h1>Brand <em>kit.</em></h1>
-            <p>The North Star above the wings marks Vampiric, the division of Voxel North Technologies Inc. behind Vampiric Web, Vamp CLI, Vampiric Cloud and Hemocortex.</p>
+            <p>Vampiric Tech is the division of Voxel North Technologies Inc. behind Vampiric Web, Vamp CLI, Vampiric Cloud and Hemocortex. Our badge frames the wings of <a href="https://vampiric.dev/icons/?icon=vampiric-web">Vampiric Web</a> with our name and the year 2026.</p>
             <p><a href="../cli.svg" download>Download the Vamp CLI logo (SVG)</a> · <a href="https://vampiric.dev/icons/?icon=vampiric-cli">Browse CLI icons</a></p>
             <section class="assets" aria-label="Logo downloads">
               <div>
@@ -23,7 +23,7 @@ priv fn brand() -> html.Html fails { html.Error } {
                 </nav>
               </div>
               <div>
-                <figure><img src="mark.svg" data-motion="mark-animated.svg" width="128" height="128" alt="Lilac wings with a cyan star and pink drop"></figure>
+                <figure><img src="mark.svg" data-motion="mark-animated.svg" width="128" height="128" alt="Vampiric Tech badge with 20 and 26 flanking the wings"></figure>
                 <h2>Mark</h2>
                 <nav aria-label="Mark downloads">
                   <a href="mark-animated.svg" download>Animated SVG</a>
@@ -32,7 +32,7 @@ priv fn brand() -> html.Html fails { html.Error } {
                 </nav>
               </div>
               <div>
-                <figure><img src="icon.svg" data-motion="icon-animated.svg" width="128" height="128" alt="Vampiric mark on a dark tile"></figure>
+                <figure><img src="icon.svg" data-motion="icon-animated.svg" width="128" height="128" alt="Vampiric Tech badge on a dark tile"></figure>
                 <h2>App icon</h2>
                 <nav aria-label="Icon downloads">
                   <a href="icon-animated.svg" download>Animated SVG</a>
@@ -67,5 +67,5 @@ priv fn brand() -> html.Html fails { html.Error } {
         """?
     layout(.{ title: "Brand kit",
         description: "Download the Vampiric Tech logo, mark, app icon and The Observatory, a silent animated wallpaper for desktop and phone.",
-        icon: "icon.svg", root: "../" }, body)?
+        icon: "favicon.svg", root: "../" }, body)?
 }

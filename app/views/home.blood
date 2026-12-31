@@ -23,7 +23,7 @@ priv fn home() -> html.Html fails { html.Error } {
               <h2 id="projects">Vampiric projects</h2>
               <div class="projects">
                 <a href="https://vampiric.dev/">
-                  <img src="web.svg" width="52" height="52" alt="">
+                  <img src="web.svg" data-motion="web-animated.svg" width="52" height="52" alt="">
                   <h3>Vampiric Web</h3>
                   <p>Build a full-stack app in Blood with our open-source framework for routes, models, views and tests.</p>
                   <span>vampiric.dev ↗</span>
@@ -53,5 +53,5 @@ priv fn home() -> html.Html fails { html.Error } {
         """?
     layout(.{ title: "Developer tools for Blood",
         description: "Vampiric is a division of Voxel North Technologies Inc. Our team builds Vampiric Web, Vamp CLI, Vampiric Cloud and Hemocortex to help developers adopt Blood.",
-        icon: "brand/icon.svg", root: "" }, body)?
+        icon: "brand/favicon.svg", root: "" }, body)?
 }

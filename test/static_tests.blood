@@ -10,6 +10,12 @@ test "Vampiric Web maps the two public routes to portable directory indexes" {
     let brand = render_site_page(pages[1])?
     assert home.as_str().contains(r#"href="brand/index.html""#)
     assert home.as_str().contains(r#"src="motion.js""#)
+    assert home.as_str().contains(r#"src="web.svg" data-motion="web-animated.svg""#)
+    assert home.as_str().contains(r#"href="brand/favicon.svg""#)
+    assert brand.as_str().contains(r#"href="favicon.svg""#)
+    for name in ["wordmark", "mark", "icon"] {
+        assert brand.as_str().contains("data-motion=\"$name-animated.svg\"")
+    }
     assert brand.as_str().contains(r#"href="../index.html""#)
     assert brand.as_str().contains(r#"src="../motion.js""#)
     assert brand.as_str().contains(r#"href="wallpaper/observatory-portrait.mp4" download"#)

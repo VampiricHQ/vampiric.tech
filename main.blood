@@ -3,7 +3,7 @@ namespace vamptech
 // Keep large wallpaper downloads at their existing URLs. Only these assets
 // enter the output, even when a developer has local files in public/.
 priv fn assets() -> Vec<str> {
-    let paths: Vec<str> = ["site.css", "motion.js", "cli.svg", "cloud.svg", "database.svg", "web.svg"]
+    let paths: Vec<str> = ["site.css", "motion.js", "cli.svg", "cloud.svg", "database.svg", "web.svg", "web-animated.svg", "brand/favicon.svg"]
     for logo in ["icon", "mark", "wordmark"] {
         for suffix in [".svg", "-animated.svg", ".png"] { paths.push("brand/$logo$suffix") }
     }

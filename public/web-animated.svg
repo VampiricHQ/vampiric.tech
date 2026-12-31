@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
+<title>Vampiric Web</title>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .vw-north { transform-origin: 64px 23px; animation: vw-glint 4.8s ease-in-out infinite }
+    .vw-wings { transform-origin: 64px 80px; animation: vw-lift 4.8s ease-in-out infinite }
+    .vw-drop { animation: vw-drip 4.8s ease-in-out infinite }
+    @keyframes vw-glint {
+      0% { transform: rotate(0); fill: #8BE9FD }
+      16% { transform: scale(.76) rotate(90deg); fill: #F8F8F2 }
+      35%, 100% { transform: rotate(180deg); fill: #8BE9FD }
+    }
+    @keyframes vw-lift {
+      0%, 45%, 100% { transform: scaleY(1) }
+      18% { transform: scaleY(.89) }
+      32% { transform: scaleY(1.04) }
+    }
+    @keyframes vw-drip {
+      0%, 20%, 56%, 100% { transform: translateY(0) }
+      36% { transform: translateY(5px) }
+    }
+  }
+</style>
+<g class="vw-wings">
+  <path fill="#BD93F9" d="M3 13L43 26L64 58L85 26L125 13L108 50Q86 48 81 79L75 70L64 86L53 70L47 79Q42 48 20 50Z"/>
+  <path fill="#9063D4" d="M3 13L39 39L53 70L47 79Q42 48 20 50ZM125 13L89 39L75 70L81 79Q86 48 108 50Z"/>
+  <path fill="#DDC5FF" d="M3 13L43 26L64 58L39 39ZM125 13L85 26L64 58L89 39Z"/>
+</g>
+<path class="vw-north" fill="#8BE9FD" d="M64 4Q66 20 79 23Q66 26 64 42Q62 26 49 23Q62 20 64 4Z"/>
+<path class="vw-drop" fill="#FF79C6" d="M64 92C61 98 54 104 54 110a10 10 0 0 0 20 0C74 104 67 98 64 92Z"/>
+</svg>

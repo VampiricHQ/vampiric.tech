@@ -1,18 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" class="hc-live">
 <title>Hemocortex</title>
 <style>@media (prefers-reduced-motion: no-preference){
-.hc-live .north,.hc-live .layer{transform-box:fill-box;transform-origin:center}
-.hc-live .north{animation:hcNorth 4.8s ease-in-out infinite}
-.hc-live .layer{animation:hcWrite 4.8s ease-in-out infinite}
-.hc-live .layer:nth-child(2n){animation-delay:.17s}
-.hc-live .layer:nth-child(3n){animation-delay:.34s}
-@keyframes hcNorth{0%,46%,100%{transform:scale(1)}14%{transform:scale(.72) rotate(12deg);fill:#F8F8F2}30%{transform:scale(1.04) rotate(-3deg)}}
-@keyframes hcWrite{0%,24%,60%,100%{transform:scaleX(1)}41%{transform:scaleX(.925)}}
+.hc-live .hcNova{animation:hcNova 4s ease-in-out infinite}
+@keyframes hcNova{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}8%{transform:translate(0px,0px) rotate(-26deg) scale(0.73,0.83)}20%{transform:translate(0px,-1px) rotate(85deg) scale(1.28,1.26)}30%{transform:translate(0px,0px) rotate(170deg) scale(0.74,0.73)}41%{transform:translate(0px,0px) rotate(272deg) scale(1.26,1.28)}50%{transform:translate(0px,0px) rotate(360deg) scale(0.92,0.89)}62%{transform:translate(0px,0px) rotate(450deg) scale(1.32,1.28)}72%{transform:translate(0px,0px) rotate(548deg) scale(0.85,0.82)}81%{transform:translate(0px,0px) rotate(634deg) scale(1.2,1.17)}93%{transform:translate(0px,0px) rotate(720deg) scale(1,1)}100%{transform:translate(0px,0px) rotate(720deg) scale(1,1)}}
+.hc-live .hcLift{animation:hcLift 4s ease-in-out infinite}
+@keyframes hcLift{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}8%{transform:translate(0px,7px) rotate(0deg) scale(1.08,0.91)}20%{transform:translate(0px,0px) rotate(0deg) scale(0.84,0.72)}27%{transform:translate(0px,0px) rotate(0deg) scale(0.92,0.69)}36%{transform:translate(0px,6px) rotate(0deg) scale(1.09,0.88)}43%{transform:translate(0px,0px) rotate(0deg) scale(0.94,0.83)}51%{transform:translate(0px,6px) rotate(0deg) scale(1.07,0.92)}62%{transform:translate(0px,0px) rotate(0deg) scale(0.91,0.79)}71%{transform:translate(0px,3px) rotate(0deg) scale(1.06,0.98)}79%{transform:translate(0px,0px) rotate(0deg) scale(0.96,0.91)}86%{transform:translate(0px,2px) rotate(0deg) scale(1.02,0.98)}94%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}}
+.hc-live .hcSignal{animation:hcSignal 4s ease-in-out infinite}
+@keyframes hcSignal{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0}26%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0}34%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:1}46%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1);opacity:0}}
+.hc-live .hcWave{animation:hcWave 4s ease-in-out infinite}
+@keyframes hcWave{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}11%{transform:translate(0px,4px) rotate(0deg) scale(1.07,0.86)}21%{transform:translate(0px,-2px) rotate(0deg) scale(0.91,1.04)}27%{transform:translate(0px,1px) rotate(0deg) scale(0.83,0.94)}35%{transform:translate(0px,9px) rotate(0deg) scale(1.11,0.62)}45%{transform:translate(0px,-7px) rotate(0deg) scale(0.82,0.96)}52%{transform:translate(0px,4px) rotate(0deg) scale(1.08,0.8)}63%{transform:translate(0px,-4px) rotate(0deg) scale(0.91,0.92)}72%{transform:translate(0px,5px) rotate(0deg) scale(1.09,0.8)}82%{transform:translate(0px,-4px) rotate(0deg) scale(0.92,1.04)}90%{transform:translate(0px,1px) rotate(0deg) scale(1.02,0.94)}96%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}}
+.hc-live .hcBounce{animation:hcBounce 4s ease-in-out infinite}
+@keyframes hcBounce{0%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}12%{transform:translate(0px,0px) rotate(0deg) scale(0.89,0.8)}21%{transform:translate(0px,-4px) rotate(0deg) scale(0.99,0.93)}31%{transform:translate(0px,0px) rotate(0deg) scale(0.93,0.94)}38%{transform:translate(0px,0px) rotate(0deg) scale(1.14,0.57)}47%{transform:translate(0px,-6px) rotate(0deg) scale(0.78,1.01)}55%{transform:translate(0px,0px) rotate(0deg) scale(1.12,0.72)}65%{transform:translate(0px,-4px) rotate(0deg) scale(0.82,1.05)}74%{transform:translate(0px,0px) rotate(0deg) scale(1.12,0.72)}83%{transform:translate(0px,-5px) rotate(0deg) scale(0.88,0.98)}92%{transform:translate(0px,0px) rotate(0deg) scale(1.03,0.92)}98%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}100%{transform:translate(0px,0px) rotate(0deg) scale(1,1)}}
+.hc-live .hcDrip{animation:hcDrip 4s ease-in-out infinite}
+@keyframes hcDrip{0%{transform:translate(0px,-16px) rotate(0deg) scale(0.1,0.1);opacity:0}12%{transform:translate(0px,-16px) rotate(0deg) scale(0.1,0.1);opacity:0}20%{transform:translate(0px,-8px) rotate(0deg) scale(0.92,0.87);opacity:1}26%{transform:translate(0px,4px) rotate(0deg) scale(1,1.13);opacity:1}32%{transform:translate(0px,21px) rotate(0deg) scale(1.5,0.49);opacity:1}36%{transform:translate(0px,25px) rotate(0deg) scale(0.2,0.15);opacity:0}100%{transform:translate(0px,25px) rotate(0deg) scale(0.2,0.15);opacity:0}}
+.hc-live .hcWest{animation:hcWest 4s ease-in-out infinite}
+@keyframes hcWest{0%{transform:translate(-29px,15px) rotate(0deg) scale(0,0);opacity:0}30%{transform:translate(-29px,15px) rotate(0deg) scale(0,0);opacity:0}37%{transform:translate(-48px,-8px) rotate(-28deg) scale(0.72,0.77);opacity:1}46%{transform:translate(-54px,-19px) rotate(-84deg) scale(0,0);opacity:0}52%{transform:translate(-35px,3px) rotate(0deg) scale(0,0);opacity:0}61%{transform:translate(-46px,-10px) rotate(-90deg) scale(1.12,1.13);opacity:1}73%{transform:translate(-54px,-24px) rotate(-180deg) scale(0,0);opacity:0}100%{transform:translate(-54px,-24px) rotate(-180deg) scale(0,0);opacity:0}}
+.hc-live .hcEast{animation:hcEast 4s ease-in-out infinite}
+@keyframes hcEast{0%{transform:translate(29px,15px) rotate(0deg) scale(0,0);opacity:0}30%{transform:translate(29px,15px) rotate(0deg) scale(0,0);opacity:0}37%{transform:translate(48px,-8px) rotate(28deg) scale(0.72,0.77);opacity:1}46%{transform:translate(54px,-19px) rotate(84deg) scale(0,0);opacity:0}56%{transform:translate(35px,3px) rotate(0deg) scale(0,0);opacity:0}65%{transform:translate(46px,-10px) rotate(90deg) scale(1.12,1.13);opacity:1}77%{transform:translate(54px,-24px) rotate(180deg) scale(0,0);opacity:0}100%{transform:translate(54px,-24px) rotate(180deg) scale(0,0);opacity:0}}
 }</style>
+<g transform="translate(64 81)"><g class="hcWave"><g transform="translate(-64 -81)">
+<path fill="#9063D4" d="M15 65C34 82 94 82 113 65Q117 74 115 84C96 104 32 104 13 84Q11 74 15 65Z"/>
+<g transform="translate(64 81)"><g class="hcSignal" opacity="0"><g transform="translate(-64 -81)">
+<path fill="#8BE9FD" d="M15 65C34 82 94 82 113 65Q117 74 115 84C96 104 32 104 13 84Q11 74 15 65Z"/>
+</g></g></g>
+</g></g></g>
+<g transform="translate(64 127)"><g class="hcBounce"><g transform="translate(-64 -127)">
+<path fill="#FF79C6" d="M16 95C41 109 87 109 112 95C98 137 30 137 16 95Z"/>
+</g></g></g>
+<g transform="translate(64 60)"><g class="hcDrip" opacity="0"><g transform="translate(-64 -60)">
+<path fill="#FF79C6" d="M64 48C62 53 56 58 56 63a8 8 0 0 0 16 0C72 58 66 53 64 48Z"/><path fill="#FFE6FA" d="M62 58Q56 63 62 67Q60 63 62 58Z"/>
+</g></g></g>
+<g transform="translate(64 2)"><g class="hcLift"><g transform="translate(-64 -2)">
 <path fill="#BD93F9" d="M64 2C58 15 32 36 19 58C31 75 97 75 109 58C96 36 70 15 64 2Z"/>
 <path fill="#DDC5FF" d="M64 2C58 15 32 36 19 58Q43 43 64 18Q85 43 109 58C96 36 70 15 64 2Z"/>
 <path fill="#372B55" d="M64 22Q67 39 84 43Q67 47 64 65Q61 47 44 43Q61 39 64 22Z"/>
-<path fill="#8BE9FD" class="north" d="M64 29Q66 41 76 43Q66 45 64 57Q62 45 52 43Q62 41 64 29Z"/>
-<path fill="#9063D4" class="layer" d="M15 65C34 82 94 82 113 65Q117 74 115 84C96 104 32 104 13 84Q11 74 15 65Z"/>
-<path fill="#FF79C6" class="layer" d="M16 95C41 109 87 109 112 95C98 137 30 137 16 95Z"/>
+<g transform="translate(64 43)"><g class="hcNova"><g transform="translate(-64 -43)">
+<path fill="#8BE9FD" d="M64 29Q66 41 76 43Q66 45 64 57Q62 45 52 43Q62 41 64 29Z"/>
+</g></g></g>
+</g></g></g>
+<g transform="translate(64 43)"><g class="hcWest" opacity="0"><g transform="translate(-64 -43)">
+<path fill="#8BE9FD" d="M64 29Q66 41 76 43Q66 45 64 57Q62 45 52 43Q62 41 64 29Z"/>
+</g></g></g>
+<g transform="translate(64 43)"><g class="hcEast" opacity="0"><g transform="translate(-64 -43)">
+<path fill="#FF79C6" d="M64 29Q66 41 76 43Q66 45 64 57Q62 45 52 43Q62 41 64 29Z"/>
+</g></g></g>
 </svg>

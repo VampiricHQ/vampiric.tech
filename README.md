@@ -1,12 +1,12 @@
 # Vampiric Tech
 
-Vampiric is a division of Voxel North Technologies Inc. We build [Vamp CLI](https://github.com/VampiricHQ/cli), [Vampiric Web](https://vampiric.dev/), [Vampiric Cloud](https://vampiric.cloud/) and [Hemocortex](https://hemocortex.com/) to help developers adopt Blood.
+[Vampiric](https://vampiric.tech/) is a division of [Voxel North Technologies Inc.](https://voxelnorth.com/). We build [Vamp CLI](https://github.com/VampiricHQ/cli), [Vampiric Web](https://vampiric.dev/), [Vampiric Cloud](https://vampiric.cloud/) and [Hemocortex](https://hemocortex.com/) to help developers adopt Blood.
 
 <img src="public/cli.svg" width="56" alt="Vamp CLI">
 
 Vamp CLI is our standalone toolkit for Blood and Vampiric projects. Our goal is to make it the [Vite+](https://viteplus.dev/guide/) of the Blood ecosystem. Today it can create, test and package apps that use [Vampiric Web](https://github.com/VampiricHQ/web), our framework. Blood version management and Cloud deployments are [planned](https://github.com/VampiricHQ/cli/blob/main/ROADMAP.md).
 
-[Download Vamp CLI v0.0.3](https://github.com/VampiricHQ/cli/releases/latest) for Linux x64. Verify the archive against `SHA256SUMS`, extract it into an empty directory and run `./bin/vamp install` there once, including when upgrading from 0.0.2. Put `~/.local/bin` on your `PATH`.
+[Download Vamp CLI](https://github.com/VampiricHQ/cli/releases/latest) for Linux x64. Verify the archive against `SHA256SUMS`, extract it into an empty directory and run `./bin/vamp install` there once, including when upgrading from 0.0.2. Put `~/.local/bin` on your `PATH`.
 
 ## Build and deploy
 
@@ -42,16 +42,8 @@ Both pages start with stills. The motion button controls the wallpaper and all a
 
 From the project root run `vamp web update --dry-run` to review the [pinned modules](vamp-web.lock.json), then `vamp web update`. Use `--offline` to select the installed runtime. Run the tests and rebuild before uploading.
 
-The existing [Cloudflare preview](https://vampiric-tech.voxel-north-technologies-inc.workers.dev/) uses the `vampiric-tech` Worker. From this repository root, stage only public files and verify the generated Worker name before deploying.
+## Production
 
-```sh
-vamp build --release
-stage=$(mktemp -d)/vampiric-tech
-mkdir "$stage"
-cp -R dist "$stage/_site"
-(cd "$stage" && cf deploy _site --dry-run)
-diff -qr dist "$stage/.cloudflare/output/v1/workers/default/assets"
-cat "$stage/.cloudflare/output/v1/workers/default/worker.config.json"
-```
+Every push to `main`, including a merged pull request, runs [Deploy website](.github/workflows/deploy.yml). GitHub Actions builds [vampiric.tech](https://vampiric.tech/), checks the deployment with a dry run, uploads a version to `vampiric-tech` and switches traffic to it. It checks both the root and `www` addresses. Cloudflare manages the domain assignments separately.
 
-When ready to publish run `(cd "$stage" && cf deploy --prebuilt)`. A source push and a Worker deployment are separate operations.
+To redeploy, run **Deploy website** on `main` in GitHub Actions. The workflow uses the repository variable `CLOUDFLARE_ACCOUNT_ID` and secret `CLOUDFLARE_API_TOKEN`. To roll back, restore the previous version in Cloudflare and revert the change on `main`.

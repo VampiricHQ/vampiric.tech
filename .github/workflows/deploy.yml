@@ -18,10 +18,10 @@ jobs:
     env:
       WORKER: vampiric-tech
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: 24
       - name: Install verified Blood and Vamp releases
@@ -39,6 +39,8 @@ jobs:
       - name: Build public files
         working-directory: .
         run: |
+          blood pkg fetch
+          git diff --exit-code -- package.lock
           blood pkg fetch --frozen
           vamp build --release
           test -s dist/index.html

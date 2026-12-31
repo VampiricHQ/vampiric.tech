@@ -1,0 +1,10 @@
+{
+  "name": "vampiric-tech",
+  "compatibilityDate": "2026-12-08",
+  "domains": [
+    "vampiric.tech",
+    "www.vampiric.tech"
+  ],
+  "workersDev": true,
+  "previewUrls": true
+}

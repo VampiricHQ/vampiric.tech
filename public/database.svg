@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
-<title>Hemocortex</title>
-<path fill="#BD93F9" d="M64 2C58 15 32 36 19 58C31 75 97 75 109 58C96 36 70 15 64 2Z"/>
-<path fill="#DDC5FF" d="M64 2C58 15 32 36 19 58Q43 43 64 18Q85 43 109 58C96 36 70 15 64 2Z"/>
-<path fill="#372B55" d="M64 22Q67 39 84 43Q67 47 64 65Q61 47 44 43Q61 39 64 22Z"/>
-<path fill="#8BE9FD" class="north" d="M64 29Q66 41 76 43Q66 45 64 57Q62 45 52 43Q62 41 64 29Z"/>
-<path fill="#9063D4" class="layer" d="M15 65C34 82 94 82 113 65Q117 74 115 84C96 104 32 104 13 84Q11 74 15 65Z"/>
-<path fill="#FF79C6" class="layer" d="M16 95C41 109 87 109 112 95C98 137 30 137 16 95Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img">
+<title>Hemocortex · Skim</title>
+<desc>A pink blood drop carries the cyan North Star inside a tilted lilac ring.</desc>
+
+<g transform="translate(64 64) rotate(0) scale(0.978) translate(-64 -64)"><g transform="translate(64 78) rotate(-20)"><path fill="#9063D4" d="M-62 0A62 21 0 0 1 62 0H47A47 11 0 0 0 -47 0Z"/></g><g transform="translate(62 4) scale(0.975 1.018)"><path fill="#FF79C6" d="M0 0C-10 24-40 44-40 72a40 40 0 0 0 80 0C40 44 10 24 0 0Z"/><path fill="#E44693" d="M0 0Q41 78-24 104A40 40 0 0 0 40 72C40 44 10 24 0 0Z"/><path fill="#FFB5DF" d="M0 0C-10 24-40 44-40 72C-34 52-5 41 0 0Z"/></g><defs><clipPath id="hcORX1cut0"><path fill="#231C35" d="M0 0C-10 24-40 44-40 72a40 40 0 0 0 80 0C40 44 10 24 0 0Z" transform="translate(62 4) scale(0.975 1.018)"/></clipPath></defs><g clip-path="url(#hcORX1cut0)"><g transform="translate(64 78) rotate(-20)"><path fill="#231C35" d="M-50 0Q-7 10 46 1L41 21Q-9 36-41 20Z"/></g></g><g transform="translate(64 78) rotate(-20)"><path fill="#BD93F9" d="M-62 0A62 23 0 0 0 62 0H47A47 11 0 0 1 -47 0Z"/><path fill="#DDC5FF" d="M-62 0A62 15.08 0 0 0 62 0H47A47 11 0 0 1 -47 0Z"/></g><g transform="translate(62 54) scale(1.15 1.323)"><path fill="#231C35" d="M0 -20C2 -7 5 -3 20 0C5 3 2 7 0 20C-2 7 -5 3 -20 0C-5 -3 -2 -7 0 -20Z"/></g><g transform="translate(62 54) scale(0.85 0.977)"><path fill="#8BE9FD" d="M0 -20C2 -7 5 -3 20 0C5 3 2 7 0 20C-2 7 -5 3 -20 0C-5 -3 -2 -7 0 -20Z"/></g></g>
 </svg>

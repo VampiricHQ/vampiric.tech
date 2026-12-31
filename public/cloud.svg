@@ -1,13 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img">
 <title>Vampiric Cloud</title>
 <g class="vc-cloud">
-  <path fill="#8BE9FD" d="M29 91C-7 91-8 34 28 33C38 -5 90 -5 100 33C136 34 135 91 99 91H78L73 82L64 77L55 82L50 91Z"/>
-  <path fill="#C1F5FF" d="M5 76C-4 56 7 34 28 33C38 -5 90 -5 100 33Q118 34 124 53Q115 39 95 41C84 5 42 8 34 41Q7 41 5 76Z"/>
-  <path fill="#52B6DF" d="M2 63Q7 85 30 85H48L53 74L50 91H29Q4 91 2 63ZM126 63Q121 85 98 85H80L75 74L78 91H99Q124 91 126 63Z"/>
-  <path class="vc-north" fill="#282A36" d="M64 14Q66 32 81 35Q66 38 64 56Q62 38 47 35Q62 32 64 14Z"/>
-  <path fill="#282A36" d="M17 45L46 54L64 72L82 54L111 45L98 71Q82 69 78 91L73 83L64 94L55 83L50 91Q46 69 30 71Z"/>
-  <path fill="#BD93F9" d="M17 45L46 54L64 72L82 54L111 45L95 59L79 64L64 84L49 64L33 59Z"/>
-  <path fill="#E4CFFF" d="M17 45L46 54L64 72L39 59ZM111 45L82 54L64 72L89 59Z"/>
+<path fill="#BD93F9" fill-rule="evenodd" d="M29 91C-7 91-8 34 28 33C38 -5 90 -5 100 33C136 34 135 91 99 91ZM17 42L48 52L64 75L80 52L111 42L98 67Q81 65 77 87L72 81L64 86L56 81L51 87Q47 65 30 67Z"/>
+<path fill="#DCC2FF" d="M3 57C5 43 13 34 28 33C38 -5 90 -5 100 33C115 34 123 43 125 57Q118 36 95 38C85 5 43 5 33 38Q10 36 3 57Z"/>
+<path fill="#372B55" d="M64 13Q67 29 81 32Q67 35 64 51Q61 35 47 32Q61 29 64 13Z"/>
+<g transform="translate(64 32) scale(0.68)"><path class="vc-north" fill="#8BE9FD" d="M0 -19Q2 -3 15 0Q2 3 0 19Q-2 3 -15 0Q-2 -3 0 -19Z"/></g>
 </g>
-<path class="vc-drop" fill="#FF79C6" d="M64 96C61 102 54 108 54 114a10 10 0 0 0 20 0C74 108 67 102 64 96Z"/>
+<g transform="translate(64 112) scale(1)"><path class="vc-drop" fill="#FF79C6" d="M0 -18C-3 -12 -10 -6 -10 0a10 10 0 0 0 20 0C10 -6 3 -12 0 -18Z"/></g>
 </svg>

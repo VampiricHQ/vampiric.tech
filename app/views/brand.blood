@@ -11,7 +11,7 @@ priv fn brand() -> html.Html fails { html.Error } {
           <main class="kit">
             <h1>Brand <em>kit.</em></h1>
             <p>Vampiric Tech is the division of Voxel North Technologies Inc. behind Vampiric Web, Vamp CLI, Vampiric Cloud and Hemocortex. Our badge frames the wings of <a href="https://vampiric.dev/icons/?icon=vampiric-web">Vampiric Web</a> with our name and the year 2026.</p>
-            <p><a href="../cli.svg" download>Download the Vamp CLI logo (SVG)</a> · <a href="https://vampiric.dev/icons/?icon=vampiric-cli">Browse CLI icons</a></p>
+            <p><a href="../cli.svg" download>Download the Vamp CLI logo (SVG)</a> · <a href="../cli-animated.svg" download>Animated terminal (SVG)</a> · <a href="https://vampiric.dev/icons/?icon=vampiric-cli">Browse CLI icons</a></p>
             <section class="assets" aria-label="Logo downloads">
               <div>
                 <figure><img src="wordmark.svg" data-motion="wordmark-animated.svg" width="632" height="128" alt="Vampiric Tech"></figure>

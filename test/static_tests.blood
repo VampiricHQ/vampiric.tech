@@ -107,13 +107,24 @@ test "Omarchy lists every scene with its local still and loop, plus setup and re
     assert markup.contains("vampiric-theme grok-bot restore")
     assert markup.contains("./install --uninstall")
     assert files.contains("_redirects")
-    assert scenes().len() == 15
+    assert scenes().len() == 17
+    assert markup.contains("17 wallpapers")
+    assert markup.contains("12-flight.png")
+    assert markup.contains("16-nightliner.png")
+    assert markup.contains("17-grimoire.png")
     for scene in scenes() {
         let stem = if scene.slug == "cathedral" { "../brand/wallpaper/scene" } else { scene.slug }
         let file = if scene.slug == "cathedral" { "brand/wallpaper/scene" } else { "omarchy/${scene.slug}" }
         assert markup.contains("data-scene=\"${scene.slug}\"")
         assert markup.contains("href=\"$stem.webp\"")
         assert markup.contains("data-video=\"$stem.mp4\"")
+        assert markup.contains("data-description=\"${scene.description}\"")
+        assert markup.contains("id=\"files-${scene.slug}\"")
+        let originals = "https://raw.githubusercontent.com/VampiricHQ/omarchy/main/backgrounds"
+        for orientation in ["", "portraits/"] {
+            assert markup.contains("href=\"$originals/$orientation${scene.file}.png\"")
+            assert markup.contains("href=\"$originals/${orientation}loops/${scene.file}.mp4\"")
+        }
         assert files.contains("$file.webp")
         assert files.contains("$file.mp4")
     }

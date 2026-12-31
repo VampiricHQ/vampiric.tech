@@ -1,39 +1,56 @@
 namespace vamptech
 
-// The scene's name is its actual command argument in the Omarchy theme.
-priv struct Scene { slug: str, title: str, description: str }
+// The command uses the slug. The theme keeps numbered files, including 6-tidepool for Keep.
+priv struct Scene { slug: str, file: str, title: str, description: str }
 
 priv fn scenes() -> Vec<Scene> {
     [
-        .{ slug: "cathedral", title: "The Cathedral", description: "A pink rose window above a moonlit lake" },
-        .{ slug: "flight", title: "Flight", description: "Bats fly over a viaduct beneath a violet moon" },
-        .{ slug: "terminal", title: "Terminal", description: "A glowing terminal in a candlelit study" },
-        .{ slug: "skyfall", title: "Skyfall", description: "Waterfalls pour from a floating island" },
-        .{ slug: "sanctum", title: "Sanctum", description: "Cyan lights blink along the server racks beneath a rose window" },
-        .{ slug: "twilight", title: "Twilight", description: "A castle bridge at sunset" },
-        .{ slug: "midnight", title: "Midnight", description: "Snow falls over the castle gatehouse" },
-        .{ slug: "nightfall", title: "Nightfall", description: "Bats cross a full moon above the clouds" },
-        .{ slug: "archive", title: "The Archive", description: "A stained glass drop hangs above the lake" },
-        .{ slug: "observatory", title: "The Observatory", description: "A telescope looks out across the mountains" },
-        .{ slug: "vault", title: "The Vault", description: "A Gothic server hall with a rose window" },
-        .{ slug: "keep", title: "Keep", description: "A pink castle lights up against the night" },
-        .{ slug: "night-shift", title: "Night Shift", description: "Five Vampiric marks on a dark field" },
-        .{ slug: "stargazer", title: "Stargazer", description: "The Vampiric Tech badge above the observatory" },
-        .{ slug: "moonrise", title: "Moonrise", description: "The Cloud bat above a moonlit sea of clouds" },
+        .{ slug: "cathedral", file: "11-cathedral", title: "The Cathedral", description: "A pink rose window above a moonlit lake" },
+        .{ slug: "flight", file: "12-flight", title: "Flight", description: "Bats fly over a viaduct beneath a violet moon" },
+        .{ slug: "terminal", file: "13-terminal", title: "Terminal", description: "A glowing terminal in a candlelit study" },
+        .{ slug: "skyfall", file: "14-skyfall", title: "Skyfall", description: "Waterfalls pour from a floating island" },
+        .{ slug: "sanctum", file: "15-sanctum", title: "Sanctum", description: "Cyan lights blink along the server racks beneath a rose window" },
+        .{ slug: "nightliner", file: "16-nightliner", title: "Nightliner", description: "The Vampiric Web airship sails above a moonlit city" },
+        .{ slug: "grimoire", file: "17-grimoire", title: "Grimoire", description: "A ruby drop floats above an open spellbook in a candlelit library" },
+        .{ slug: "twilight", file: "1-twilight", title: "Twilight", description: "A castle bridge at sunset" },
+        .{ slug: "midnight", file: "2-midnight", title: "Midnight", description: "Snow falls over the castle gatehouse" },
+        .{ slug: "nightfall", file: "3-nightfall", title: "Nightfall", description: "Bats cross a full moon above the clouds" },
+        .{ slug: "archive", file: "4-archive", title: "The Archive", description: "A stained glass drop hangs above the lake" },
+        .{ slug: "observatory", file: "5-observatory", title: "The Observatory", description: "A telescope looks out across the mountains" },
+        .{ slug: "vault", file: "10-vault", title: "The Vault", description: "A Gothic server hall with a rose window" },
+        .{ slug: "keep", file: "6-tidepool", title: "Keep", description: "A pink castle lights up against the night" },
+        .{ slug: "night-shift", file: "7-night-shift", title: "Night Shift", description: "Five Vampiric marks on a dark field" },
+        .{ slug: "stargazer", file: "8-stargazer", title: "Stargazer", description: "The Vampiric Tech badge above the observatory" },
+        .{ slug: "moonrise", file: "9-moonrise", title: "Moonrise", description: "The Cloud bat above a moonlit sea of clouds" },
     ]
 }
 
 priv fn omarchy() -> html.Html fails { html.Error } {
     let collection = scenes()
     let strip = html.Buffer.new()
+    let files = html.Buffer.new()
+    let originals = "https://raw.githubusercontent.com/VampiricHQ/omarchy/main/backgrounds"
     for scene in collection {
         let stem = if scene.slug == "cathedral" { "../brand/wallpaper/scene" } else { scene.slug }
         let still = html.Url.parse("$stem.webp")?
         strip.html(html.strict"""
-            <a href="$still" data-scene="${scene.slug}" data-video="$stem.mp4" data-description="${scene.description}">
+            <a href="$still" data-scene="${scene.slug}" data-video="$stem.mp4" data-description="${scene.description}" aria-controls="wallpaper-preview files-${scene.slug}">
               <img src="$still" width="160" height="90" loading="lazy" alt="">
               ${scene.title}
             </a>
+            """?)
+        let landscape = html.Url.parse("$originals/${scene.file}.png")?
+        let landscape_loop = html.Url.parse("$originals/loops/${scene.file}.mp4")?
+        let portrait = html.Url.parse("$originals/portraits/${scene.file}.png")?
+        let portrait_loop = html.Url.parse("$originals/portraits/loops/${scene.file}.mp4")?
+        files.html(html.strict"""
+            <div class="scene-files" id="files-${scene.slug}" role="group" aria-label="${scene.title} in 4K" hidden>
+              <strong>${scene.title} · 4K</strong>
+              <a href="$landscape">Landscape PNG</a>
+              <a href="$landscape_loop">Landscape MP4</a>
+              <a href="$portrait">Portrait PNG</a>
+              <a href="$portrait_loop">Portrait MP4</a>
+            </div>
             """?)
     }
     let first = collection[0]
@@ -55,7 +72,7 @@ priv fn omarchy() -> html.Html fails { html.Error } {
                 <button class="motion" type="button" hidden>Play animation</button>
               </div>
             </div>
-            <div class="monitor">
+            <div class="monitor" id="wallpaper-preview">
               <div class="desktop-bar" aria-hidden="true">
                 <span>●　○　○　○　○</span>
                 <span>Vampiric</span>
@@ -82,7 +99,8 @@ priv fn omarchy() -> html.Html fails { html.Error } {
               </div>
             </div>
             <nav aria-label="Preview a wallpaper">${strip.finish()}</nav>
-            <p>Each scene comes in 4K landscape and portrait. For a vertical screen, add <code>portrait</code> to the wallpaper command. <a href="https://github.com/VampiricHQ/omarchy/tree/main/motion">Browse the full-size files ↗</a></p>
+            ${files.finish()}
+            <p>For a vertical screen, add <code>portrait</code> to the wallpaper command. <a href="https://github.com/VampiricHQ/omarchy/tree/main/motion">Browse all 4K wallpapers ↗</a></p>
           </section>
 
           <section id="install" class="setup" aria-labelledby="setup">

@@ -50,6 +50,7 @@ if (scenes.length) {
   const controls = document.querySelector('.strip-heading div')
   const title = document.querySelector('.scene-command strong')
   const command = document.querySelector('.scene-command code')
+  const files = scenes.map(link => document.getElementById(`files-${link.dataset.scene}`))
   let index = 0
 
   function showCommand() {
@@ -59,7 +60,9 @@ if (scenes.length) {
 
   function select(next) {
     scenes[index].removeAttribute('aria-current')
+    files[index].hidden = true
     index = (next + scenes.length) % scenes.length
+    files[index].hidden = false
     const link = scenes[index]
     link.setAttribute('aria-current', 'true')
     link.scrollIntoView({ block: 'nearest', inline: 'nearest' })
@@ -89,6 +92,7 @@ if (scenes.length) {
     })
   }
   scenes[0].setAttribute('aria-current', 'true')
+  files[0].hidden = false
   for (const [i, link] of scenes.entries()) {
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
@@ -99,5 +103,5 @@ if (scenes.length) {
   controls.hidden = false
   controls.firstElementChild.addEventListener('click', () => select(index - 1))
   controls.lastElementChild.addEventListener('click', () => select(index + 1))
-  for (const event of ['playing', 'pause', 'error']) video.addEventListener(event, showCommand)
+  for (const event of ['playing', 'pause', 'emptied', 'error']) video.addEventListener(event, showCommand)
 }

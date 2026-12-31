@@ -44,7 +44,9 @@ The [gallery](app/pages/grok_bot.blood) lists 13 avatar titles and their public 
 
 ## Omarchy
 
-[The theme page](https://vampiric.tech/omarchy/) previews the 15 wallpapers in [Vampiric for Omarchy](https://github.com/VampiricHQ/omarchy). The [scene list](app/pages/omarchy.blood) pairs each preview with the theme’s command argument. The Cathedral reuses the brand kit preview. Each other entry needs a WebP poster and a silent 12-second MP4 in [public/omarchy](public/omarchy/). Keep 4K originals in the theme repository. Preview the stills with reduced motion enabled, then play the loop and check the command under the monitor. [Cloudflare redirects](public/_redirects) send `/Omarchy` and `/Omarchy/` to the lowercase gallery.
+[The theme page](https://vampiric.tech/omarchy/) previews the 17 wallpapers in [Vampiric for Omarchy](https://github.com/VampiricHQ/omarchy). Choose Nightliner for the airship from Vampiric Web, Grimoire for the candlelit spellbook or Flight for the bats over the viaduct.
+
+The [scene list](app/pages/omarchy.blood) pairs each command argument with its numbered file in the theme repository. The Cathedral reuses the brand kit preview. Each other entry needs a 1280 × 720 WebP poster and a silent 12-second MP4 in [public/omarchy](public/omarchy/). Keep 4K originals in the theme repository. Preview the stills with reduced motion enabled, then play the loop and check the command under the monitor and the landscape and portrait links below the picker. [Cloudflare redirects](public/_redirects) send `/Omarchy` and `/Omarchy/` to the lowercase gallery.
 
 ## Wallpaper
 

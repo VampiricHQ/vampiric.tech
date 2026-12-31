@@ -356,6 +356,16 @@ figure img { max-height: 120px; object-fit: contain; }
 .wallpapers a[aria-current], .wallpapers a:hover { color: var(--pink); }
 .wallpapers a[aria-current] img, .wallpapers a:hover img { outline: 2px solid var(--pink); outline-offset: 2px; }
 .wallpapers p { font-size: 16px; }
+.scene-files:not([hidden]) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 24px;
+  margin-bottom: 10px;
+  font: 16px var(--mono);
+}
+.scene-files a { color: var(--cyan); padding-block: 11px; }
+.scene-files a:hover { text-decoration: underline; }
 .setup, .details > div { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .setup { align-items: start; }
 .setup h2, .details h2 { margin-bottom: 12px; }
@@ -388,6 +398,8 @@ figure img { max-height: 120px; object-fit: contain; }
   .omarchy h1 br { display: none; }
   .omarchy h1 { font-size: clamp(40px, 7vw, 60px); }
   .wallpapers nav a { flex-basis: calc((100% - 2 * var(--spacing)) / 3); }
+  .scene-files:not([hidden]) { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 12px; font-size: 15px; }
+  .scene-files strong { grid-column: 1 / -1; margin-bottom: 4px; }
 }
 @media (max-width: 580px) {
   .desktop-bar { padding: 4px 8px; font-size: 10px; }

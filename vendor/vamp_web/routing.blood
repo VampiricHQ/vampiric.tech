@@ -11,13 +11,14 @@ pub struct InvalidPath {}
 
 pub struct RouteIssue { pub first: str, pub second: str, pub reason: str, pub index: u64 }
 pub struct RouteParent { pub path: str, pub key: str, pub kind: PathKind = .Id }
-pub struct ReadAction { pub id: u32, pub name: str, pub handler: str }
+pub struct ReadAction { pub id: u32, pub name: str, pub handler: str, pub output: str = "" }
 
 /// The caller supplies canonical spellings and stable dispatch IDs. No implicit write routes.
 pub struct Resource {
     pub model: str
     pub path: str
     pub origin: str = "config/routes.blood"
+    pub output: str = "html"
     pub scope: str = ""
     pub parent: Option<RouteParent> = .None
     pub singular: bool = false
@@ -39,6 +40,7 @@ priv fn read_route(spec: Resource, scope: str, pattern: str, kinds: Vec<PathKind
     NamedRoute { id: action.id, kinds: kinds.clone(), info: .{
         name: "${scope}_${action.name}", method: "GET", handler: action.handler.clone(), origin: spec.origin.clone(),
         pattern: pattern.clone(), resource: spec.model.clone(),
+        output: if action.output.is_empty() { spec.output.clone() } else { action.output.clone() },
     } }
 }
 

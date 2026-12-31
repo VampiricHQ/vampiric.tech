@@ -10,7 +10,7 @@ Vamp CLI is our standalone toolkit for Blood and Vampiric projects. Our goal is 
 
 ## Build and deploy
 
-Use Blood 0.0.24 and the installed CLI. From the repository root run
+Use Blood 0.0.24 and Vamp CLI 0.0.5. From the repository root run
 
 ```sh
 blood pkg fetch --frozen
@@ -22,9 +22,9 @@ vamp build --release
 
 Open `dist/index.html` locally. The build produces both pages and all downloads, with relative URLs that also work from disk. For a static host, use the repository root as the working directory, run `blood pkg fetch --frozen && vamp build --release` and publish only `dist/`. Enable directory indexes for `/` and `/brand/`. The host needs no running application, database or Node process. Keep the build receipt in `tmp/` alongside any cached `dist/`. Edit the source files and rebuild to replace the output.
 
-[Routes](config/routes.blood) feed Vampiric Web's `static_pages` planner. [The exporter](config/static.blood) writes the [home](app/views/home.blood) and [brand](app/views/brand.blood) views through a [shared layout](app/views/layout.blood). The [asset list](main.blood) keeps the existing URLs for images, motion, CSS and downloads. The `public/` directory contains only source assets.
+[Routes](config/routes.blood) feed Vampiric Web's `static_pages` planner. [The exporter](config/static.blood) writes the [home](app/pages/home.blood) and [brand](app/pages/brand.blood) pages through a [shared layout](app/pages/layout.blood). The [asset list](main.blood) keeps the existing URLs for images, motion, CSS and downloads. The `public/` directory contains only source assets.
 
-The [vendored framework](vendor/vamp_web/) contains the routing, metadata, locale, response and static site modules from [Vampiric Web 0.0.3 at c0b161c](https://github.com/VampiricHQ/web/tree/c0b161c4f83bc747e1df9de609d126e171fc5bc4/framework/web) and a minimal package manifest. See the [framework license](vendor/vamp_web/LICENSE) and [module digests](vamp-web.lock.json).
+The [vendored framework](vendor/vamp_web/) contains the routing, metadata, locale, response and static site modules from [Vampiric Web 0.0.5 at e99b9fc](https://github.com/VampiricHQ/web/tree/e99b9fc06525857fa8b26d044f3dbf05eb608a70/framework/web) and a minimal package manifest. See the [framework license](vendor/vamp_web/LICENSE) and [module digests](vamp-web.lock.json).
 
 ## Brand kit
 

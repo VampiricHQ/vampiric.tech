@@ -8,6 +8,8 @@ pub struct RouteInfo {
     pub name: str
     pub handler: str
     pub origin: str
+    @std.Json(omit_empty) pub output: str = ""
+    @std.Json(omit_empty) pub request_test: str = ""
     @std.Json(omit_empty) pub resource: str = ""
     pub editor: bool = false
 }

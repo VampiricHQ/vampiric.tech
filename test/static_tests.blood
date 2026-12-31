@@ -6,9 +6,11 @@ test "Vampiric Web maps the public routes to portable directory indexes" {
         vamp_web.StaticPage { id: HOME, url: "/", file: "index.html" },
         vamp_web.StaticPage { id: BRAND, url: "/brand/", file: "brand/index.html" },
         vamp_web.StaticPage { id: GROK_BOT, url: "/grok-bot/", file: "grok-bot/index.html" },
+        vamp_web.StaticPage { id: ECOSYSTEM, url: "/ecosystem/", file: "ecosystem/index.html" },
         vamp_web.StaticPage { id: OMARCHY, url: "/omarchy/", file: "omarchy/index.html" },
     ]
     let home = render_site_page(pages[0])?
+    assert home.as_str().contains(r#"href="ecosystem/index.html""#)
     let brand = render_site_page(pages[1])?
     assert home.as_str().contains(r#"href="brand/index.html""#)
     assert home.as_str().contains(r#"src="motion.js""#)
@@ -64,6 +66,20 @@ test "static export writes the views, preserves relative links and copies every 
             let output = std.sys.Fs.read(dir.join(asset)?)?
             assert !source.is_empty() && source == output
         }
+    }
+}
+
+test "ecosystem links the developer tools and every listed extension" {
+    let pages = site_pages()?
+    let page = render_site_page(pages[3])?
+    let markup = page.as_str()
+    assert markup.contains(r#"href="../index.html""#)
+    assert markup.contains(r#"href="https://github.com/VampiricHQ/jb-blood""#)
+    assert markup.contains(r#"href="https://vampiric.dev/docs/cli/""#)
+    let packages = extensions()
+    assert markup.contains("${packages.len()} Vampiric Web extensions")
+    for package in packages {
+        assert markup.contains("href=\"https://github.com/VampiricHQ/vamp_${package.name}\"")
     }
 }
 

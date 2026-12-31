@@ -3,6 +3,7 @@ namespace vamptech
 priv const HOME: u32 = 1
 priv const BRAND: u32 = 2
 priv const GROK_BOT: u32 = 3
+priv const ECOSYSTEM: u32 = 4
 priv const OMARCHY: u32 = 5
 
 pub fn site_pages() -> Vec<vamp_web.StaticPage> fails { vamp_web.RouteIssue } {
@@ -15,6 +16,9 @@ pub fn site_pages() -> Vec<vamp_web.StaticPage> fails { vamp_web.RouteIssue } {
         }),
         vamp_web.named_route(GROK_BOT, .{
             method: "GET", pattern: "/grok-bot", name: "grok_bot", handler: "grok_bot", origin: "config/routes.blood"
+        }),
+        vamp_web.named_route(ECOSYSTEM, .{
+            method: "GET", pattern: "/ecosystem", name: "ecosystem", handler: "ecosystem", origin: "config/routes.blood"
         }),
         vamp_web.named_route(OMARCHY, .{
             method: "GET", pattern: "/omarchy", name: "omarchy", handler: "omarchy", origin: "config/routes.blood"

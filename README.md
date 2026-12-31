@@ -10,7 +10,7 @@ Vamp CLI is our standalone toolkit for Blood and Vampiric projects. Our goal is 
 
 ## Build and deploy
 
-Use Blood 0.0.24 and Vamp CLI 0.0.5. From the repository root run
+Use Blood 0.0.24 and Vamp CLI 0.0.8. From the repository root run
 
 ```sh
 blood pkg fetch --frozen
@@ -24,7 +24,7 @@ Open `dist/index.html` locally. The build produces both pages and all downloads,
 
 [Routes](config/routes.blood) feed Vampiric Web's `static_pages` planner. [The exporter](config/static.blood) writes the [home](app/pages/home.blood) and [brand](app/pages/brand.blood) pages through a [shared layout](app/pages/layout.blood). The [asset list](main.blood) keeps the existing URLs for images, motion, CSS and downloads. The `public/` directory contains only source assets.
 
-The [vendored framework](vendor/vamp_web/) contains the routing, metadata, locale, response and static site modules from [Vampiric Web 0.0.5 at e99b9fc](https://github.com/VampiricHQ/web/tree/e99b9fc06525857fa8b26d044f3dbf05eb608a70/framework/web) and a minimal package manifest. See the [framework license](vendor/vamp_web/LICENSE) and [module digests](vamp-web.lock.json).
+The [framework source](framework/vamp_web/) contains the routing, metadata, locale, response and static site modules from [Vampiric Web 0.0.8 at 97c4bcb](https://github.com/VampiricHQ/web/tree/97c4bcbab65f47b64fc49d7e38f083c2c1d92396/framework/web) and a minimal package manifest. See the [framework license](framework/vamp_web/LICENSE) and [module digests](vamp-web.lock.json).
 
 ## Brand kit
 

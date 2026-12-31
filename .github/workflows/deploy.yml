@@ -32,9 +32,9 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: |
           curl -fsSL --retry 3 https://github.com/anomalyco/blood/releases/download/v0.0.24/blood-0.0.24-linux-x86_64.tar.gz -o blood.tgz
-          curl -fsSL --retry 3 https://github.com/VampiricHQ/cli/releases/download/v0.0.5/vamp-0.0.5-linux-x64.tar -o vamp.tar
+          curl -fsSL --retry 3 https://github.com/VampiricHQ/cli/releases/download/v0.0.8/vamp-0.0.8-linux-x64.tar -o vamp.tar
           echo 'e17a873659d8efbc8b772a50fdfda5d4caa34918f03d69b7bbc519028aceda94  blood.tgz' | sha256sum -c -
-          echo 'fd4dfbf808e7f5a915f36a8f1c31fed4a958bba6a32594a9fc3752f3ac98c2c7  vamp.tar' | sha256sum -c -
+          echo 'd312922bd67d5b0d859d18b73646d3e8942b35078757f21b047388c84afad31d  vamp.tar' | sha256sum -c -
           mkdir blood vamp
           tar xzf blood.tgz -C blood
           tar xf vamp.tar -C vamp

@@ -41,7 +41,7 @@ priv fn home() -> html.Html fails { html.Error } {
                   <span>vampiric.cloud ↗</span>
                 </a>
                 <a href="https://hemocortex.com/">
-                  <img src="database.svg" width="52" height="52" alt="">
+                  <img src="database.svg" data-motion="database-animated.svg" width="52" height="52" alt="">
                   <h3>Hemocortex</h3>
                   <p>Embed our open-source relational database in your app or run it as a standalone server.</p>
                   <span>hemocortex.com ↗</span>

@@ -8,7 +8,8 @@ priv fn assets() -> Vec<str> {
         for suffix in [".svg", "-animated.svg", ".png"] { paths.push("brand/$logo$suffix") }
     }
     for file in ["scene.mp4", "scene.webp", "observatory.mp4", "observatory.png",
-                 "observatory-portrait.mp4", "observatory-portrait.png"] {
+                 "observatory-portrait.mp4", "observatory-portrait.png",
+                 "cathedral.mp4", "cathedral.png", "cathedral-portrait.mp4", "cathedral-portrait.png"] {
         paths.push("brand/wallpaper/$file")
     }
     paths.push("grok-bot/vampiric-grok-bot.zip")

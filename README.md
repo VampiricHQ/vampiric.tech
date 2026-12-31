@@ -28,7 +28,7 @@ The [framework source](framework/vamp_web/) contains the routing, metadata, loca
 
 ## Brand kit
 
-The [download page](https://vampiric.tech/brand/) includes still and animated SVGs, PNGs and two sizes of **The Observatory**. Vampiric Web uses the faceted wings, North Star and drop. The division’s circular badge surrounds them with Vampiric Tech and the split year 20 and 26. A simplified ring keeps the favicon clear at small sizes. The wordmark uses outlined Dank Mono Bold for dark surfaces. No font files are distributed.
+The [download page](https://vampiric.tech/brand/) includes still and animated SVGs, PNGs and two sizes of **The Cathedral**. Vampiric Web uses the faceted wings, North Star and drop. The division’s circular badge surrounds them with Vampiric Tech and the split year 20 and 26. A simplified ring keeps the favicon clear at small sizes. The wordmark uses outlined Dank Mono Bold for dark surfaces. No font files are distributed.
 
 The [Vampiric Icons library](https://vampiric.dev/icons/?icon=vampiric-tech) includes the transparent `vampiric-tech` mark and the `vampiric-tech-icon` tile. Use the separate Web, Cloud and Hemocortex marks for their respective products. Keep the [Vampiric Web license](LICENSE-vampiric.txt) with the original [framework artwork](https://github.com/VampiricHQ/vampiric.dev/tree/main/brand).
 
@@ -38,7 +38,7 @@ The [gallery](app/pages/grok_bot.blood) lists 13 avatar titles and their public 
 
 ## Wallpaper
 
-Run `node tools/observatory.mjs` from the repository root with Node and FFmpeg (libx264 and WebP) to rebuild the silent 12-second loops and stills. The renderer layers a flock of bats, starlight, a meteor and lake reflections over the [original generated illustration](artwork/observatory.png). It exports a 3840 × 2160 desktop version, a 2160 × 3840 phone crop centred on the telescope and a smaller web preview. Only the preview loads on the site.
+Run `node tools/cathedral.mjs` from the repository root with Node and FFmpeg (libx264 and WebP) to rebuild the silent 12-second loops and stills. The renderer layers a flock of bats, starlight, a meteor and lake reflections over the [original generated illustration](artwork/cathedral.png). It exports a 3840 × 2160 desktop version, a 2160 × 3840 phone crop centred on the cathedral and a smaller web preview. Only the preview loads on the site.
 
 All pages start with stills. The motion button controls the wallpaper, animated logos and avatar loops. Automatic playback respects reduced motion and data saving. The animated SVGs also respect reduced motion when used independently.
 

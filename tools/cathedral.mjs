@@ -5,8 +5,8 @@ import { strict as assert } from 'node:assert'
 
 const width = 1672, height = 940, fps = 24, frames = 12 * fps
 const dir = 'public/brand/wallpaper'
-const plate = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'artwork/observatory.png',
-  '-vf', 'crop=1672:940:0:0', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], { maxBuffer: 6000000 })
+const plate = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', 'artwork/cathedral.png',
+  '-vf', 'crop=1410:793:460:0,scale=1672:940:flags=lanczos', '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-'], { maxBuffer: 6000000 })
 assert.equal(plate.length, width * height * 3)
 const pixels = Buffer.alloc(plate.length)
 const { sin, cos, PI, round, max } = Math
@@ -26,7 +26,7 @@ const stars = Array.from({ length: 206 }, () => ({
   return plate[i] > 13 && plate[i] < 39 && plate[i + 2] > 34 && (x < 920 || y < 112)
 })
 const ripples = Array.from({ length: 1250 }, () => {
-  const x = round(434 + random() * 1190), y = round(659 + random() * 278)
+  const x = round(434 + random() * 1190), y = round(826 + random() * 111)
   const i = 3 * (width * y + x)
   return { x, y, phase: random() * tau, speed: 3 + Math.floor(random() * 4),
     length: random() * 28 + 6, color: [255, Math.min(255, plate[i + 1] + 55), 245] }
@@ -70,11 +70,11 @@ function render(index) {
     const light = (.5 + .5 * cos(s.speed * phase + s.phase)) ** 3
     sparkle(s.x, s.y, .16 + .78 * light, 1 + s.size * (1 + 4 * light))
   }
-  // Brief, tapered shooting star above the dome.
+  // Brief, tapered shooting star above the lake.
   const progress = (index % frames - 173) / 27
   if (progress > 0 && progress < 1) {
     for (let d = 0; d < 98; d++) {
-      const x = round(1515 - 280 * progress) + d, y = round(9 + 86 * progress - .307 * d)
+      const x = round(630 - 280 * progress) + d, y = round(9 + 86 * progress - .307 * d)
       const light = sin(progress * PI) * (1 - d / 98) ** 2
       dot(x, y, white, light)
       dot(x, y + 1, violet, light * .5)
@@ -106,8 +106,8 @@ assert.notDeepEqual(render(frames / 2), still)
 const input = ['-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24',
   '-s', width + 'x' + height, '-r', String(fps), '-i', '-']
 const exports = [
-  ['observatory', 'scale=3840:2160:flags=lanczos'],
-  ['observatory-portrait', 'crop=529:940:992:0,scale=2160:3840:flags=lanczos'],
+  ['cathedral', 'scale=3840:2160:flags=lanczos'],
+  ['cathedral-portrait', 'crop=529:940:885:0,scale=2160:3840:flags=lanczos'],
   ['scene', 'scale=iw:ih:flags=lanczos']
 ]
 for (const [name, filter] of exports) {

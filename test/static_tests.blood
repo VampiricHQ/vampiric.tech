@@ -22,7 +22,7 @@ test "Vampiric Web maps the public routes to portable directory indexes" {
     }
     assert brand.as_str().contains(r#"href="../index.html""#)
     assert brand.as_str().contains(r#"src="../motion.js""#)
-    assert brand.as_str().contains(r#"href="wallpaper/observatory-portrait.mp4" download"#)
+    assert brand.as_str().contains(r#"href="wallpaper/cathedral-portrait.mp4" download"#)
     assert brand.as_str().contains(r#"href="../grok-bot/index.html""#)
 }
 

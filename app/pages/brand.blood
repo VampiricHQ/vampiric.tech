@@ -43,23 +43,23 @@ priv fn brand() -> html.Html fails { html.Error } {
               </div>
             </section>
             <section aria-labelledby="wallpaper">
-              <h2 id="wallpaper">The Observatory</h2>
-              <p>A silent 12-second wallpaper loop. Watch the bats cross the moon and a shooting star pass over the dome.</p>
+              <h2 id="wallpaper">The Cathedral</h2>
+              <p>A silent 12-second wallpaper loop. Watch the bats cross the moon and a shooting star pass over the lake.</p>
               <div class="preview">
                 <video poster="wallpaper/scene.webp" data-src="wallpaper/scene.mp4" width="1672" height="940"
-                       muted playsinline loop preload="none" aria-label="Moonlit observatory above a mountain lake"></video>
+                       muted playsinline loop preload="none" aria-label="Moonlit cathedral above a mountain lake"></video>
                 <button class="motion" type="button" hidden>Play animation</button>
               </div>
               <div class="downloads">
                 <nav aria-label="Desktop wallpaper">
                   <strong>Desktop · 3840 × 2160</strong>
-                  <a href="wallpaper/observatory.mp4" download>MP4</a>
-                  <a href="wallpaper/observatory.png" download>PNG</a>
+                  <a href="wallpaper/cathedral.mp4" download>MP4</a>
+                  <a href="wallpaper/cathedral.png" download>PNG</a>
                 </nav>
                 <nav aria-label="Phone wallpaper">
                   <strong>Phone · 2160 × 3840</strong>
-                  <a href="wallpaper/observatory-portrait.mp4" download>MP4</a>
-                  <a href="wallpaper/observatory-portrait.png" download>PNG</a>
+                  <a href="wallpaper/cathedral-portrait.mp4" download>MP4</a>
+                  <a href="wallpaper/cathedral-portrait.png" download>PNG</a>
                 </nav>
               </div>
             </section>
@@ -67,6 +67,6 @@ priv fn brand() -> html.Html fails { html.Error } {
           <footer><a href="../index.html">← Back to Vampiric Tech</a></footer>
         """?
     layout(.{ title: "Brand kit",
-        description: "Download the Vampiric Tech logo, mark, app icon and The Observatory, a silent animated wallpaper for desktop and phone.",
+        description: "Download the Vampiric Tech logo, mark, app icon and The Cathedral, a silent animated wallpaper for desktop and phone.",
         icon: "favicon.svg", root: "../" }, body)?
 }

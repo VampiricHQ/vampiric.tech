@@ -2,7 +2,7 @@
 
 [Vampiric](https://vampiric.tech/) is a division of [Voxel North Technologies Inc.](https://voxelnorth.com/). We build [Vamp CLI](https://github.com/VampiricHQ/cli), [Vampiric Web](https://vampiric.dev/), [Vampiric Cloud](https://vampiric.cloud/) and [Hemocortex](https://hemocortex.com/) to help developers adopt Blood.
 
-<img src="public/cli.svg" width="56" alt="Vamp CLI">
+<img src="public/cli-animated.svg" width="56" alt="Vamp CLI">
 
 Vamp CLI is our standalone toolkit for Blood and Vampiric projects. Our goal is to make it the [Vite+](https://viteplus.dev/guide/) of the Blood ecosystem. Today it can create, test and package apps that use [Vampiric Web](https://github.com/VampiricHQ/web), our framework. Blood version management and Cloud deployments are [planned](https://github.com/VampiricHQ/cli/blob/main/ROADMAP.md).
 

@@ -29,7 +29,7 @@ priv fn home() -> html.Html fails { html.Error } {
                   <span>vampiric.dev ↗</span>
                 </a>
                 <a href="https://github.com/VampiricHQ/cli/releases/latest">
-                  <img src="cli.svg" width="52" height="52" alt="">
+                  <img src="cli.svg" data-motion="cli-animated.svg" width="52" height="52" alt="">
                   <h3>Vamp CLI</h3>
                   <p>Our standalone toolkit for Blood and Vampiric. Build and test Web apps today. Blood version management and Cloud deployments are planned.</p>
                   <span>Get the CLI ↗</span>

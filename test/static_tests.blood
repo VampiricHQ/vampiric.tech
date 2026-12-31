@@ -11,6 +11,7 @@ test "Vampiric Web maps the two public routes to portable directory indexes" {
     assert home.as_str().contains(r#"href="brand/index.html""#)
     assert home.as_str().contains(r#"src="motion.js""#)
     assert home.as_str().contains(r#"src="web.svg" data-motion="web-animated.svg""#)
+    assert home.as_str().contains(r#"src="cloud.svg" data-motion="cloud-animated.svg""#)
     assert home.as_str().contains(r#"href="brand/favicon.svg""#)
     assert brand.as_str().contains(r#"href="favicon.svg""#)
     for name in ["wordmark", "mark", "icon"] {

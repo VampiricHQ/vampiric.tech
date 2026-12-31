@@ -35,7 +35,7 @@ priv fn home() -> html.Html fails { html.Error } {
                   <span>Get the CLI ↗</span>
                 </a>
                 <a href="https://vampiric.cloud/">
-                  <img src="cloud.svg" width="52" height="52" alt="">
+                  <img src="cloud.svg" data-motion="cloud-animated.svg" width="52" height="52" alt="">
                   <h3>Vampiric Cloud</h3>
                   <p>Preview managed hosting for Blood apps and a backend powered by Hemocortex. Coming soon.</p>
                   <span>vampiric.cloud ↗</span>

@@ -28,9 +28,15 @@ The [framework source](framework/vamp_web/) contains the routing, metadata, loca
 
 ## Brand kit
 
-The [download page](https://vampiric.tech/brand/) includes still and animated SVGs, PNGs and two sizes of **The Cathedral**. Vampiric Web uses the faceted wings, North Star and drop. The division’s circular badge surrounds them with Vampiric Tech and the split year 20 and 26. A simplified ring keeps the favicon clear at small sizes. The wordmark uses outlined Dank Mono Bold for dark surfaces. No font files are distributed.
+The [download page](https://vampiric.tech/brand/) includes still and animated SVGs, PNGs and two sizes of **The Cathedral**. Vampiric Web uses the faceted wings, North Star and drop. The division’s circular badge surrounds them with Vampiric Tech and the split year 20 and 26. The [favicon](public/brand/favicon.svg) uses the full [badge](public/brand/mark.svg) with both dark backgrounds removed. The wordmark uses outlined Dank Mono Bold for dark surfaces. No font files are distributed.
 
 The [Vampiric Icons library](https://vampiric.dev/icons/?icon=vampiric-tech) includes the transparent `vampiric-tech` mark and the `vampiric-tech-icon` tile. Use the separate Web, Cloud and Hemocortex marks for their respective products. Keep the [Vampiric Web license](LICENSE-vampiric.txt) with the original [framework artwork](https://github.com/VampiricHQ/vampiric.dev/tree/main/brand).
+
+After changing the badge, refresh the transparent favicon and rebuild the [ICO fallback](public/favicon.ico) with librsvg and ImageMagick.
+
+```sh
+rsvg-convert -w 384 public/brand/favicon.svg | magick png:- -define icon:auto-resize=16,32,48 public/favicon.ico
+```
 
 ## Grok Bot
 

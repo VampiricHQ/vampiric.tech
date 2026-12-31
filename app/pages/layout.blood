@@ -4,7 +4,7 @@ namespace vamptech
 priv struct Head { title: str, description: str, icon: str, root: str }
 
 priv fn layout(head: Head, body: html.Html) -> html.Html fails { html.Error } {
-    let favicon = html.Url.parse(head.icon)?
+    let favicon = html.Url.parse("${head.icon}?v=2")?
     let stylesheet = html.Url.parse("${head.root}site.css")?
     let motion = html.Url.parse("${head.root}motion.js")?
     html.strict"""
@@ -16,7 +16,7 @@ priv fn layout(head: Head, body: html.Html) -> html.Html fails { html.Error } {
           <meta name="theme-color" content="#141221">
           <title>Vampiric Tech — ${head.title}</title>
           <meta name="description" content="${head.description}">
-          <link rel="icon" href="$favicon">
+          <link rel="icon" href="$favicon" type="image/svg+xml" sizes="any">
           <link rel="stylesheet" href="$stylesheet">
           <script defer src="$motion"></script>
         </head>

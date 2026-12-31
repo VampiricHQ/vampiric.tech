@@ -18,8 +18,8 @@ test "Vampiric Web maps the public routes to portable directory indexes" {
     assert home.as_str().contains(r#"src="cli.svg" data-motion="cli-animated.svg""#)
     assert home.as_str().contains(r#"src="cloud.svg" data-motion="cloud-animated.svg""#)
     assert home.as_str().contains(r#"src="database.svg" data-motion="database-animated.svg""#)
-    assert home.as_str().contains(r#"href="brand/favicon.svg""#)
-    assert brand.as_str().contains(r#"href="favicon.svg""#)
+    assert home.as_str().contains(r#"href="brand/favicon.svg?v=2""#)
+    assert brand.as_str().contains(r#"href="favicon.svg?v=2""#)
     for name in ["wordmark", "mark", "icon"] {
         assert brand.as_str().contains("data-motion=\"$name-animated.svg\"")
     }
@@ -27,6 +27,17 @@ test "Vampiric Web maps the public routes to portable directory indexes" {
     assert brand.as_str().contains(r#"src="../motion.js""#)
     assert brand.as_str().contains(r#"href="wallpaper/cathedral-portrait.mp4" download"#)
     assert brand.as_str().contains(r#"href="../grok-bot/index.html""#)
+}
+
+test "the favicon keeps the Tech badge and leaves its background transparent" {
+    provide { std.sys.SystemFs } {
+        let mark = std.sys.Fs.read_text("public/brand/mark.svg")?
+        let favicon = std.sys.Fs.read_text("public/brand/favicon.svg")?
+        let transparent = mark.replace("<circle cx=\"64\" cy=\"64\" r=\"64\" fill=\"#282A36\"/>\n", "")
+            .replace("fill=\"#1B1C2A\"", "fill=\"none\"")
+        assert favicon == transparent
+        assert assets().contains("favicon.ico")
+    }
 }
 
 test "Grok Bot links every avatar, its animation and the full install pack" {
@@ -58,6 +69,7 @@ test "static export writes the views, preserves relative links and copies every 
             let generated = std.sys.Fs.read_text(dir.join(page.file)?)?
             let rendered = render_site_page(page)?
             assert generated == "${rendered.as_str()}\n"
+            assert generated.contains(r#"favicon.svg?v=2" type="image/svg+xml" sizes="any""#)
             assert generated.contains(r#"class="motion" type="button" hidden"#)
             assert generated.contains(r#"muted playsinline loop preload="none""#)
         }

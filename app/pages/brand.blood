@@ -6,6 +6,7 @@ priv fn brand() -> html.Html fails { html.Error } {
             <a href="../index.html"><img class="logo" src="wordmark.svg" data-motion="wordmark-animated.svg" width="632" height="128" alt="Vampiric Tech home"></a>
             <nav aria-label="Resources">
               <a href="../grok-bot/index.html">Grok Bot</a>
+              <a href="../omarchy/index.html">Omarchy</a>
               <a href="https://vampiric.dev/icons/?icon=vampiric-tech">Vampiric Icons <span aria-hidden="true">↗</span></a>
             </nav>
           </header>

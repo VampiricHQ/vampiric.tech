@@ -6,6 +6,7 @@ priv fn home() -> html.Html fails { html.Error } {
             <img class="logo" src="brand/wordmark.svg" data-motion="brand/wordmark-animated.svg" width="632" height="128" alt="Vampiric Tech">
             <nav aria-label="Resources">
               <a href="brand/index.html">Brand kit</a>
+              <a href="omarchy/index.html">Omarchy</a>
               <a href="https://blood-lang.org/"><span class="extra">Explore </span>Blood <span aria-hidden="true">↗</span></a>
             </nav>
           </header>

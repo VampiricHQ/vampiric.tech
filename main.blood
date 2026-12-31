@@ -16,6 +16,13 @@ priv fn assets() -> Vec<str> {
     for avatar in avatars() {
         for ext in ["png", "gif", "svg"] { paths.push("grok-bot/${avatar.slug}.$ext") }
     }
+    paths.push("_redirects")
+    for file in ["icons.png", "cursors.png", "states.png", "states.gif"] { paths.push("omarchy/$file") }
+    for scene in scenes() {
+        if scene.slug != "cathedral" {
+            for ext in ["webp", "mp4"] { paths.push("omarchy/${scene.slug}.$ext") }
+        }
+    }
     paths
 }
 

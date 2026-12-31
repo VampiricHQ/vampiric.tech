@@ -20,9 +20,9 @@ blood test --engine native
 vamp build --release
 ```
 
-Open `dist/index.html` locally. The build produces all three pages and their downloads, with relative URLs that also work from disk. For a static host, use the repository root as the working directory, run `blood pkg fetch --frozen && vamp build --release` and publish only `dist/`. Enable directory indexes for `/`, `/brand/` and `/grok-bot/`. The host needs no running application, database or Node process. Keep the build receipt in `tmp/` alongside any cached `dist/`. Edit the source files and rebuild to replace the output.
+Open `dist/index.html` locally. The build produces all four pages and their downloads, with relative URLs that also work from disk. For a static host, use the repository root as the working directory, run `blood pkg fetch --frozen && vamp build --release` and publish only `dist/`. Enable directory indexes for `/`, `/brand/`, `/grok-bot/` and `/omarchy/`. The host needs no running application, database or Node process. Keep the build receipt in `tmp/` alongside any cached `dist/`. Edit the source files and rebuild to replace the output.
 
-[Routes](config/routes.blood) feed Vampiric Web's `static_pages` planner. [The exporter](config/static.blood) writes the [home](app/pages/home.blood), [brand](app/pages/brand.blood) and [Grok Bot](app/pages/grok_bot.blood) pages through a [shared layout](app/pages/layout.blood). The [asset list](main.blood) keeps the existing URLs for images, motion, CSS and downloads. The `public/` directory contains only source assets.
+[Routes](config/routes.blood) feed Vampiric Web's `static_pages` planner. [The exporter](config/static.blood) writes the [home](app/pages/home.blood), [brand](app/pages/brand.blood), [Grok Bot](app/pages/grok_bot.blood) and [Omarchy](app/pages/omarchy.blood) pages through a [shared layout](app/pages/layout.blood). The [asset list](main.blood) keeps the existing URLs for images, motion, CSS and downloads. The `public/` directory contains only source assets.
 
 The [framework source](framework/vamp_web/) contains the routing, metadata, locale, response and static site modules from [Vampiric Web 0.0.8 at 97c4bcb](https://github.com/VampiricHQ/web/tree/97c4bcbab65f47b64fc49d7e38f083c2c1d92396/framework/web) and a minimal package manifest. See the [framework license](framework/vamp_web/LICENSE) and [module digests](vamp-web.lock.json).
 
@@ -35,6 +35,10 @@ The [Vampiric Icons library](https://vampiric.dev/icons/?icon=vampiric-tech) inc
 ## Grok Bot
 
 The [gallery](app/pages/grok_bot.blood) lists 13 avatar titles and their public file names. The exporter uses that same list for the PNG, GIF and SVG downloads in [public/grok-bot](public/grok-bot/). Keep the ZIP in sync with the individual downloads. Check its contents and metadata before publishing.
+
+## Omarchy
+
+[The theme page](https://vampiric.tech/omarchy/) previews the 15 wallpapers in [Vampiric for Omarchy](https://github.com/VampiricHQ/omarchy). The [scene list](app/pages/omarchy.blood) pairs each preview with the theme’s command argument. The Cathedral reuses the brand kit preview. Each other entry needs a WebP poster and a silent 12-second MP4 in [public/omarchy](public/omarchy/). Keep 4K originals in the theme repository. Preview the stills with reduced motion enabled, then play the loop and check the command under the monitor. [Cloudflare redirects](public/_redirects) send `/Omarchy` and `/Omarchy/` to the lowercase gallery.
 
 ## Wallpaper
 

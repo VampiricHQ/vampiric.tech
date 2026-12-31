@@ -32,6 +32,7 @@ pub fn render_site_page(page: vamp_web.StaticPage) -> html.Html fails { std.sys.
         HOME => try home(),
         BRAND => try brand(),
         GROK_BOT => try grok_bot(),
+        OMARCHY => try omarchy(),
         _ => fail std.sys.io(.Invalid, page.url),
     }
     match view {

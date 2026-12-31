@@ -1,6 +1,6 @@
 namespace vamptech
 
-// Keep links relative so both pages can also be opened directly from dist/.
+// Keep links relative so every page can also be opened directly from dist/.
 priv struct Head { title: str, description: str, icon: str, root: str }
 
 priv fn layout(head: Head, body: html.Html) -> html.Html fails { html.Error } {
@@ -31,6 +31,7 @@ pub fn render_site_page(page: vamp_web.StaticPage) -> html.Html fails { std.sys.
     let view = match page.id {
         HOME => try home(),
         BRAND => try brand(),
+        GROK_BOT => try grok_bot(),
         _ => fail std.sys.io(.Invalid, page.url),
     }
     match view {

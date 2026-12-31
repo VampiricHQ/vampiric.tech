@@ -20,9 +20,9 @@ blood test --engine native
 vamp build --release
 ```
 
-Open `dist/index.html` locally. The build produces both pages and all downloads, with relative URLs that also work from disk. For a static host, use the repository root as the working directory, run `blood pkg fetch --frozen && vamp build --release` and publish only `dist/`. Enable directory indexes for `/` and `/brand/`. The host needs no running application, database or Node process. Keep the build receipt in `tmp/` alongside any cached `dist/`. Edit the source files and rebuild to replace the output.
+Open `dist/index.html` locally. The build produces all three pages and their downloads, with relative URLs that also work from disk. For a static host, use the repository root as the working directory, run `blood pkg fetch --frozen && vamp build --release` and publish only `dist/`. Enable directory indexes for `/`, `/brand/` and `/grok-bot/`. The host needs no running application, database or Node process. Keep the build receipt in `tmp/` alongside any cached `dist/`. Edit the source files and rebuild to replace the output.
 
-[Routes](config/routes.blood) feed Vampiric Web's `static_pages` planner. [The exporter](config/static.blood) writes the [home](app/pages/home.blood) and [brand](app/pages/brand.blood) pages through a [shared layout](app/pages/layout.blood). The [asset list](main.blood) keeps the existing URLs for images, motion, CSS and downloads. The `public/` directory contains only source assets.
+[Routes](config/routes.blood) feed Vampiric Web's `static_pages` planner. [The exporter](config/static.blood) writes the [home](app/pages/home.blood), [brand](app/pages/brand.blood) and [Grok Bot](app/pages/grok_bot.blood) pages through a [shared layout](app/pages/layout.blood). The [asset list](main.blood) keeps the existing URLs for images, motion, CSS and downloads. The `public/` directory contains only source assets.
 
 The [framework source](framework/vamp_web/) contains the routing, metadata, locale, response and static site modules from [Vampiric Web 0.0.8 at 97c4bcb](https://github.com/VampiricHQ/web/tree/97c4bcbab65f47b64fc49d7e38f083c2c1d92396/framework/web) and a minimal package manifest. See the [framework license](framework/vamp_web/LICENSE) and [module digests](vamp-web.lock.json).
 
@@ -32,11 +32,15 @@ The [download page](https://vampiric.tech/brand/) includes still and animated SV
 
 The [Vampiric Icons library](https://vampiric.dev/icons/?icon=vampiric-tech) includes the transparent `vampiric-tech` mark and the `vampiric-tech-icon` tile. Use the separate Web, Cloud and Hemocortex marks for their respective products. Keep the [Vampiric Web license](LICENSE-vampiric.txt) with the original [framework artwork](https://github.com/VampiricHQ/vampiric.dev/tree/main/brand).
 
+## Grok Bot
+
+The [gallery](app/pages/grok_bot.blood) lists 13 avatar titles and their public file names. The exporter uses that same list for the PNG, GIF and SVG downloads in [public/grok-bot](public/grok-bot/). Keep the ZIP in sync with the individual downloads. Check its contents and metadata before publishing.
+
 ## Wallpaper
 
 Run `node tools/observatory.mjs` from the repository root with Node and FFmpeg (libx264 and WebP) to rebuild the silent 12-second loops and stills. The renderer layers a flock of bats, starlight, a meteor and lake reflections over the [original generated illustration](artwork/observatory.png). It exports a 3840 × 2160 desktop version, a 2160 × 3840 phone crop centred on the telescope and a smaller web preview. Only the preview loads on the site.
 
-Both pages start with stills. The motion button controls the wallpaper and all animated logos. Automatic playback respects reduced motion and data saving. The animated SVGs also respect reduced motion when used independently.
+All pages start with stills. The motion button controls the wallpaper, animated logos and avatar loops. Automatic playback respects reduced motion and data saving. The animated SVGs also respect reduced motion when used independently.
 
 ## Update Web and publish
 

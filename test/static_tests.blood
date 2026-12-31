@@ -1,10 +1,11 @@
 namespace vamptech
 
-test "Vampiric Web maps the two public routes to portable directory indexes" {
+test "Vampiric Web maps the public routes to portable directory indexes" {
     let pages = site_pages()?
     assert pages == [
         vamp_web.StaticPage { id: HOME, url: "/", file: "index.html" },
         vamp_web.StaticPage { id: BRAND, url: "/brand/", file: "brand/index.html" },
+        vamp_web.StaticPage { id: GROK_BOT, url: "/grok-bot/", file: "grok-bot/index.html" },
     ]
     let home = render_site_page(pages[0])?
     let brand = render_site_page(pages[1])?
@@ -22,6 +23,27 @@ test "Vampiric Web maps the two public routes to portable directory indexes" {
     assert brand.as_str().contains(r#"href="../index.html""#)
     assert brand.as_str().contains(r#"src="../motion.js""#)
     assert brand.as_str().contains(r#"href="wallpaper/observatory-portrait.mp4" download"#)
+    assert brand.as_str().contains(r#"href="../grok-bot/index.html""#)
+}
+
+test "Grok Bot links every avatar, its animation and the full install pack" {
+    let pages = site_pages()?
+    let page = render_site_page(pages[2])?
+    let markup = page.as_str()
+    let files = assets()
+    assert markup.contains(r#"href="vampiric-grok-bot.zip" download"#)
+    assert files.contains("grok-bot/vampiric-grok-bot.zip")
+    assert markup.contains(r#"id="install""#)
+    assert markup.contains(r#"src="../motion.js""#)
+    assert avatars().len() == 13
+    for avatar in avatars() {
+        assert markup.contains("src=\"${avatar.slug}.png\" data-motion=\"${avatar.slug}.gif\"")
+        for ext in ["png", "gif", "svg"] {
+            let file = "${avatar.slug}.$ext"
+            assert markup.contains("href=\"$file\" download")
+            assert files.contains("grok-bot/$file")
+        }
+    }
 }
 
 test "static export writes the views, preserves relative links and copies every asset byte" {

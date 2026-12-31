@@ -11,6 +11,10 @@ priv fn assets() -> Vec<str> {
                  "observatory-portrait.mp4", "observatory-portrait.png"] {
         paths.push("brand/wallpaper/$file")
     }
+    paths.push("grok-bot/vampiric-grok-bot.zip")
+    for avatar in avatars() {
+        for ext in ["png", "gif", "svg"] { paths.push("grok-bot/${avatar.slug}.$ext") }
+    }
     paths
 }
 

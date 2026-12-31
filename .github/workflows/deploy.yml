@@ -14,13 +14,17 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main' && github.repository == 'VampiricHQ/vampiric.tech'
     runs-on: ubuntu-24.04
+    container: ubuntu:26.04
     timeout-minutes: 25
     env:
       WORKER: vampiric-tech
     steps:
+      - name: Install native build tools
+        run: apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git jq build-essential clang lld xz-utils
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: actions/setup-node@v6
         with:
           node-version: 24

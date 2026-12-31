@@ -9,7 +9,7 @@ priv fn scenes() -> Vec<Scene> {
         .{ slug: "flight", title: "Flight", description: "Bats fly over a viaduct beneath a violet moon" },
         .{ slug: "terminal", title: "Terminal", description: "A glowing terminal in a candlelit study" },
         .{ slug: "skyfall", title: "Skyfall", description: "Waterfalls pour from a floating island" },
-        .{ slug: "sanctum", title: "Sanctum", description: "Stained glass shines above rows of violet servers" },
+        .{ slug: "sanctum", title: "Sanctum", description: "Cyan lights blink along the server racks beneath a rose window" },
         .{ slug: "twilight", title: "Twilight", description: "A castle bridge at sunset" },
         .{ slug: "midnight", title: "Midnight", description: "Snow falls over the castle gatehouse" },
         .{ slug: "nightfall", title: "Nightfall", description: "Bats cross a full moon above the clouds" },

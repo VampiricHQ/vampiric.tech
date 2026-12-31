@@ -28,7 +28,7 @@ priv fn home() -> html.Html fails { html.Error } {
                   <p>Build a full-stack app in Blood with our open-source framework for routes, models, views and tests.</p>
                   <span>vampiric.dev ↗</span>
                 </a>
-                <a href="https://github.com/VampiricHQ/cli/releases/latest">
+                <a href="https://vampiric.dev/cli/#install">
                   <img src="cli.svg" data-motion="cli-animated.svg" width="52" height="52" alt="">
                   <h3>Vamp CLI</h3>
                   <p>Our standalone toolkit for Blood and Vampiric. Build and test Web apps today. Blood version management and Cloud deployments are planned.</p>

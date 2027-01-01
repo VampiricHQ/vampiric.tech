@@ -3,6 +3,11 @@ namespace vamp_web
 @derive(Copy, Eq)
 pub enum PathKind { Id, Slug }
 
+/// Access describes the action, export describes the deployment. Changing
+/// the deployment must never turn a viewer-dependent action into public HTML.
+@derive(Copy, Eq)
+pub enum PageAccess { Unspecified, Public, Authenticated, PerViewer }
+
 @derive(Eq)
 pub enum PathKey { Id(i64), Slug(str) }
 
@@ -34,6 +39,8 @@ pub struct NamedRoute {
     pub id: u32
     pub info: RouteInfo
     pub kinds: Vec<PathKind> = []
+    pub access: PageAccess = .Unspecified
+    pub export: bool = false
 }
 
 priv fn read_route(spec: Resource, scope: str, pattern: str, kinds: Vec<PathKind>, action: ReadAction) -> NamedRoute {

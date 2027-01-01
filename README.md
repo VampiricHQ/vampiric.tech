@@ -4,15 +4,17 @@
 
 <img src="public/cli-animated.svg" width="56" alt="Vamp CLI">
 
-Vamp CLI is our standalone toolkit for Blood and Vampiric projects. Our goal is to make it the [Vite+](https://viteplus.dev/guide/) of the Blood ecosystem. Today it can create, test and package apps that use [Vampiric Web](https://github.com/VampiricHQ/web), our framework. Blood version management and Cloud deployments are [planned](https://github.com/VampiricHQ/cli/blob/main/ROADMAP.md).
+Vamp CLI creates, tests and packages apps. [Vampiric Web](https://github.com/VampiricHQ/web) handles routing and rendering. A static host serves the exported files, and a native app runs from its release directory without Vamp CLI. [Hemocortex](https://hemocortex.com/) runs embedded or as a separate server. The [Cloud hosting demo](https://vampiric.cloud/#demo) simulates a deployment in the browser.
 
 [Install Vamp CLI](https://vampiric.dev/cli/#install) for Linux x64 and put `~/.local/bin` on your `PATH`. See the [command reference](https://vampiric.dev/docs/cli/) or [download the latest release](https://github.com/VampiricHQ/cli/releases/latest).
 
 ## Build and deploy
 
-Use Blood 0.0.24 and Vamp CLI 0.0.8. From the repository root run
+This site pins Blood 0.0.24 and Vamp CLI 0.0.8. To match CI, use the archives and checksums in the [deployment workflow](.github/workflows/deploy.yml). Put the extracted CLI’s `bin/` directory first on `PATH` for this shell. From the repository root run
 
 ```sh
+blood --version
+vamp version
 blood pkg fetch --frozen
 blood check --frozen
 blood lint

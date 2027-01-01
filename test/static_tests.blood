@@ -10,6 +10,8 @@ test "Vampiric Web maps the public routes to portable directory indexes" {
         vamp_web.StaticPage { id: OMARCHY, url: "/omarchy/", file: "omarchy/index.html" },
     ]
     let home = render_site_page(pages[0])?
+    assert home.as_str().contains("<p>Vampiric Tech is a Blood-native company.")
+    assert home.as_str().contains("expand adoption of the Blood programming language and strengthen its community.")
     assert home.as_str().contains(r#"href="ecosystem/index.html""#)
     let brand = render_site_page(pages[1])?
     assert home.as_str().contains(r#"href="brand/index.html""#)

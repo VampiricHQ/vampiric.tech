@@ -19,12 +19,20 @@ priv fn static_slug(part: str) -> bool {
     true
 }
 
+// The fixed-page runtime is also distributed without the mixed delivery planner.
+priv fn static_html_get(route: NamedRoute) -> bool {
+    route.info.method == "GET" && !route.info.editor &&
+        (route.info.output.is_empty() || route.info.output == "html")
+}
+
 priv fn static_page(route: NamedRoute, index: u64) -> StaticPage fails { RouteIssue } {
     let id = route.id
     if id == 0 || route.info.name.trim().is_empty() {
         fail static_issue(route, index, "static pages need a name and a positive route ID")
     }
-    if route.info.method != "GET" || route.info.editor {
+    // Fixed-only plans predate PageAccess. Keep their unannotated GETs, but
+    // never reinterpret an explicit viewer restriction as a public page.
+    if (route.access != .Unspecified && route.access != .Public) || !static_html_get(route) {
         fail static_issue(route, index, "static pages require public GET routes")
     }
     let path = route.path([]) ?? fail static_issue(route, index, "expected a fixed absolute route without parameters")

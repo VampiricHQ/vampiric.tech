@@ -69,8 +69,23 @@ priv fn ecosystem() -> html.Html fails { html.Error } {
                 </li>
                 <li>
                   <h3><a href="https://vampiric.dev/cli/">Vamp CLI ↗</a></h3>
-                  <p>Our command-line toolkit creates and runs Vampiric Web apps, adds extensions, runs tests and builds release packages. Use <code>vamp db studio</code> to explore a local Hemocortex database or <code>vamp preview</code> to check a static site.</p>
+                  <p>Use <code>vamp new</code> to start a Web app and <code>vamp ci</code> to check it. Run <code>vamp db studio</code> to open Hemocortex Studio on a local database.</p>
                   <a href="https://vampiric.dev/docs/cli/">Browse commands ↗</a>
+                </li>
+              </ul>
+            </section>
+            <section>
+              <h2>From a project to a running site</h2>
+              <ul>
+                <li>
+                  <h3><a href="https://vampiric.dev/">Vampiric Web ↗</a></h3>
+                  <p>Web matches routes and renders pages. Build with <code>vamp build --release</code>. For a static site, upload the contents of <code>dist/</code>. For a server, keep the binary, assets and <code>release.json</code> together. Neither host needs the CLI.</p>
+                  <a href="https://vampiric.dev/docs/cli/#release">Check a local release ↗</a>
+                </li>
+                <li>
+                  <h3><a href="https://vampiric.cloud/">Vampiric Cloud ↗</a></h3>
+                  <p>Managed hosting for Blood apps is in development. The public demo walks through a sample deployment in your browser. It uses fictional data and leaves your own projects untouched.</p>
+                  <a href="https://vampiric.cloud/#demo">Try the hosting demo ↗</a>
                 </li>
               </ul>
             </section>

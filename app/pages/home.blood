@@ -26,19 +26,19 @@ priv fn home() -> html.Html fails { html.Error } {
                 <a href="https://vampiric.dev/">
                   <img src="web.svg" data-motion="web-animated.svg" width="52" height="52" alt="">
                   <h3>Vampiric Web</h3>
-                  <p>Build a full-stack app in Blood with our open-source framework for routes, models, views and tests.</p>
+                  <p>Write routes and views in Blood. Publish static files or run a native server without Vamp CLI on the host.</p>
                   <span>vampiric.dev ↗</span>
                 </a>
                 <a href="https://vampiric.dev/cli/#install">
                   <img src="cli.svg" data-motion="cli-animated.svg" width="52" height="52" alt="">
                   <h3>Vamp CLI</h3>
-                  <p>Our standalone toolkit for Blood and Vampiric. Build and test Web apps today. Blood version management and Cloud deployments are planned.</p>
+                  <p>Create a Web app, generate a scaffold, run tests and package a release. Preview changes before writing files.</p>
                   <span>Get the CLI ↗</span>
                 </a>
                 <a href="https://vampiric.cloud/">
                   <img src="cloud.svg" data-motion="cloud-animated.svg" width="52" height="52" alt="">
                   <h3>Vampiric Cloud</h3>
-                  <p>Preview managed hosting for Blood apps and a backend powered by Hemocortex. Coming soon.</p>
+                  <p>Coming soon. Try the hosting demo and explore sample data in a Hemocortex table.</p>
                   <span>vampiric.cloud ↗</span>
                 </a>
                 <a href="https://hemocortex.com/">

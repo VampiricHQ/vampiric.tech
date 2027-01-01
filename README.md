@@ -4,15 +4,17 @@
 
 <img src="public/cli-animated.svg" width="56" alt="Vamp CLI">
 
-Vamp CLI is our standalone toolkit for Blood and Vampiric projects. Our goal is to make it the [Vite+](https://viteplus.dev/guide/) of the Blood ecosystem. Today it can create, test and package apps that use [Vampiric Web](https://github.com/VampiricHQ/web), our framework. Blood version management and Cloud deployments are [planned](https://github.com/VampiricHQ/cli/blob/main/ROADMAP.md).
+Vamp CLI creates, tests and packages apps. [Vampiric Web](https://github.com/VampiricHQ/web) handles routing and rendering. A static host serves the exported files, and a native app runs from its release directory without Vamp CLI. [Hemocortex](https://hemocortex.com/) runs embedded or as a separate server. The [Cloud hosting demo](https://vampiric.cloud/#demo) simulates a deployment in the browser.
 
 [Install Vamp CLI](https://vampiric.dev/cli/#install) for Linux x64 and put `~/.local/bin` on your `PATH`. See the [command reference](https://vampiric.dev/docs/cli/) or [download the latest release](https://github.com/VampiricHQ/cli/releases/latest).
 
 ## Build and deploy
 
-Use Blood 0.0.24 and Vamp CLI 0.0.8. From the repository root run
+This site pins Blood 0.0.24 and Vamp CLI 0.0.19. To match CI, use the archives and checksums in the [deployment workflow](.github/workflows/deploy.yml). Put the extracted CLI’s `bin/` directory first on `PATH` for this shell. From the repository root run
 
 ```sh
+blood --version
+vamp version
 blood pkg fetch --frozen
 blood check --frozen
 blood lint
@@ -24,7 +26,7 @@ Open `dist/index.html` locally. The build produces all five pages and their down
 
 [Routes](config/routes.blood) feed Vampiric Web's `static_pages` planner. [The exporter](config/static.blood) writes the [home](app/pages/home.blood), [brand](app/pages/brand.blood), [Blood ecosystem](app/pages/ecosystem.blood), [Grok Bot](app/pages/grok_bot.blood) and [Omarchy](app/pages/omarchy.blood) pages through a [shared layout](app/pages/layout.blood). The [asset list](main.blood) keeps the existing URLs for images, motion, CSS and downloads. The `public/` directory contains only source assets.
 
-The [framework source](framework/vamp_web/) contains the routing, metadata, locale, response and static site modules from [Vampiric Web 0.0.8 at 97c4bcb](https://github.com/VampiricHQ/web/tree/97c4bcbab65f47b64fc49d7e38f083c2c1d92396/framework/web) and a minimal package manifest. See the [framework license](framework/vamp_web/LICENSE) and [module digests](vamp-web.lock.json).
+The [framework source](framework/vamp_web/) contains the routing, metadata, locale, response and static site modules from [Vampiric Web 0.0.19](https://github.com/VampiricHQ/web/tree/v0.0.19/framework/web) and a minimal package manifest. See the [framework license](framework/vamp_web/LICENSE) and [module digests](vamp-web.lock.json).
 
 ## Brand kit
 

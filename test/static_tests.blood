@@ -20,6 +20,8 @@ test "Vampiric Web maps the public routes to portable directory indexes" {
     assert home.as_str().contains(r#"src="cli.svg" data-motion="cli-animated.svg""#)
     assert home.as_str().contains(r#"src="cloud.svg" data-motion="cloud-animated.svg""#)
     assert home.as_str().contains(r#"src="database.svg" data-motion="database-animated.svg""#)
+    assert home.as_str().contains("without Vamp CLI")
+    assert home.as_str().contains("Coming soon")
     assert home.as_str().contains(r#"href="brand/favicon.svg?v=2""#)
     assert brand.as_str().contains(r#"href="favicon.svg?v=2""#)
     for name in ["wordmark", "mark", "icon"] {
@@ -90,6 +92,10 @@ test "ecosystem links the developer tools and every listed extension" {
     assert markup.contains(r#"href="../index.html""#)
     assert markup.contains(r#"href="https://github.com/VampiricHQ/jb-blood""#)
     assert markup.contains(r#"href="https://vampiric.dev/docs/cli/""#)
+    assert markup.contains(r#"href="https://vampiric.dev/docs/cli/#release""#)
+    assert markup.contains("dist/") && markup.contains("release.json")
+    assert markup.contains(r#"href="https://vampiric.cloud/#demo""#)
+    assert markup.contains("in development")
     let packages = extensions()
     assert markup.contains("${packages.len()} Vampiric Web extensions")
     for package in packages {

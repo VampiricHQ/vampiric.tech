@@ -4,7 +4,11 @@
 
 <img src="public/cli-animated.svg" width="56" alt="Vamp CLI">
 
-Vamp CLI creates, tests and packages apps. [Vampiric Web](https://github.com/VampiricHQ/web) handles routing and rendering. A static host serves the exported files, and a native app runs from its release directory without Vamp CLI. [Hemocortex](https://hemocortex.com/) runs embedded or as a separate server. The [Cloud hosting demo](https://vampiric.cloud/#demo) simulates a deployment in the browser.
+Vamp CLI creates, tests and packages apps. [Vampiric Web](https://github.com/VampiricHQ/web) handles routing and rendering. A static host serves the exported files, and a native app runs from its release directory without Vamp CLI. [Hemocortex](https://hemocortex.com/) runs embedded or as a separate server.
+
+We’re developing five fully managed Vampiric Cloud services on DigitalOcean. Developers won’t need their own server or infrastructure account.
+
+**Static site hosting** serves an export. **Server hosting** runs applications and APIs. **Embedded DB** lets editors make changes in Hemocortex Studio and gives clients read-only access to published snapshots. **Server backend** allows applications to read and write under access policies. **Vampiric Storage** will let developers manage web assets independently or link them to a hosted app or database. The [Cloud hosting demo](https://vampiric.cloud/#demo) simulates a deployment in the browser.
 
 [Install Vamp CLI](https://vampiric.dev/cli/#install) for Linux x64 and put `~/.local/bin` on your `PATH`. See the [command reference](https://vampiric.dev/docs/cli/) or [download the latest release](https://github.com/VampiricHQ/cli/releases/latest).
 
